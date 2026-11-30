@@ -239,11 +239,16 @@ check('nothing reached the thumbs',
 check('the reports went out under the two separate kinds',
       reports.some(r => r.kind === 'cam-dead')
       && reports.some(r => r.kind === 'cam-offline')
-      && reports.every(r => r.kind === 'cam-dead' || r.kind === 'cam-offline'));
+      && reports.every(r => ['cam-dead', 'cam-offline', 'cam-votes'].includes(r.kind)));
 check('and a camera is never on both lists at once',
-      !reports.filter(r => r.kind === 'cam-dead').flatMap(r => r.cams.map(c => c.key))
+      !reports.filter(r => r.kind === 'cam-dead').flatMap(r => r.cams.map(c => c.k))
         .some(k => reports.filter(r => r.kind === 'cam-offline')
-          .flatMap(r => r.cams.map(c => c.key)).includes(k)));
+          .flatMap(r => r.cams.map(c => c.k)).includes(k)));
+// The thumbs ledger goes out on every load now, empty or not, so that a quiet
+// device can be told apart from one that is switched off.
+check('a device with no thumbs still says so',
+      reports.some(r => r.kind === 'cam-votes' && r.device && r.at
+                        && r.votes.length === 0));
 
 const stored = await page.evaluate(() => localStorage.getItem('roundtrip.dead'));
 await page.reload({ waitUntil:'load' });
@@ -263,6 +268,46 @@ for (let i = 0; i < 6; i++){
 }
 check('with every camera marked dead the deck still deals',
       (await page.evaluate(() => window.Roundtrip.order())).length > 0);
+
+/* The reason the ledgers were unreadable on 30 November: ntfy stores a
+   message over about 4 KB as a file attachment instead of listing it, and an
+   attachment dies hours before the message does. So a big ledger has to go
+   out split, with every piece small enough to stay in the listing. */
+const NTFY_INLINE = 4096;
+reports.length = 0;
+const big = await page.evaluate(n => {
+  for (let i = 0; i < n; i++)
+    window.Roundtrip.deadLog['bulk' + i] = {
+      at: new Date().toISOString(), code: 150, why: 'embed blocked',
+      name: 'A Camera With A Fairly Long Name ' + i,
+      location: 'Somewhere With A Long Name, In Some Country',
+      video_id: 'bulk' + i, url: 'https://www.youtube.com/embed/bulk' + i + '?autoplay=1&mute=1',
+    };
+  window.Roundtrip.publishDead();
+  return n;
+}, 150);
+// the pieces leave as separate fetches, so wait for the set to arrive
+// (each one carries the count, so we know when we have them all).
+for (let i = 0; i < 100; i++){
+  const got = reports.filter(r => r.kind === 'cam-dead');
+  if (got.length && got.length >= got[0].parts) break;
+  await new Promise(r => setTimeout(r, 100));
+}
+const parts = reports.filter(r => r.kind === 'cam-dead');
+check('a ledger too big for one message is split',
+      parts.length > 1 && parts.every(r => r.parts === parts.length));
+check('every piece of it stays inside the listing limit',
+      parts.every(r => JSON.stringify(r).length < NTFY_INLINE));
+check('the pieces share one timestamp, so a reader can group them',
+      new Set(parts.map(r => r.at)).size === 1);
+check('and they union back to the whole ledger',
+      new Set(parts.flatMap(r => r.cams.map(c => c.k))).size === parts[0].total
+      && parts[0].total >= big
+      && parts.map(r => r.part).sort((a, b) => a - b)
+           .join() === parts.map((_, i) => i + 1).join());
+check('a record carries the key, the name and the code and no more',
+      parts[0].cams.every(c => c.k && c.n && c.c
+                               && Object.keys(c).sort().join() === 'c,k,n,t'));
 
 await browser.close();
 server.close();

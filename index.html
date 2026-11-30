@@ -1272,6 +1272,52 @@ try {
   }
 } catch {}
 
+/* A LEDGER HAS TO BE SMALL, OR NOBODY CAN READ IT.
+
+   ntfy keeps a message in its listing for about twelve hours, but a message
+   over roughly four kilobytes is not put in the listing at all: it is stored
+   as a file attachment, and an attachment dies about three hours after its
+   message. Full records were well past that limit, so every ledger went out
+   as an attachment, and on 30 November all nine that a session came to read
+   had already lost theirs. The cause was timing, not the TVs: a TV publishes
+   when it is loaded, which in Detroit is the evening, and the weekly run
+   reads at 13:00 UTC, by which point the newest attachment was three and a
+   half hours old.
+
+   So every ledger now goes out slim, and split across as many messages as it
+   takes to keep each one inside the listing. Each piece carries the same `at`
+   and its own `part` of `parts`, so a reader takes the newest `at` for a
+   device and unions its pieces. What was dropped was all derivable anyway:
+   the key resolves against cameras.json, and the code says what happened.
+   The whole record still sits on the device, for Roundtrip.deadLog to print.
+
+   Declared as functions, not arrows, so the publishers above and below can
+   both reach them whatever order the file is read in. */
+const SEND_MAX = 3400;                 // bytes of records per message
+
+function shortAt(s){ return String(s || '').slice(5, 16).replace('T', ' '); }
+
+function postChunks(kind, field, recs, counts){
+  const chunks = [[]];
+  let size = 0;
+  for (const r of recs){
+    const n = JSON.stringify(r).length + 1;
+    const last = chunks[chunks.length - 1];
+    if (size + n > SEND_MAX && last.length){ chunks.push([r]); size = n; continue; }
+    last.push(r); size += n;
+  }
+  const at = new Date().toISOString();
+  chunks.forEach((part, i) => {
+    const body = JSON.stringify({
+      app: 'roundtrip', kind, device: deviceId, at, ...counts,
+      total: recs.length, part: i + 1, parts: chunks.length,
+      [field]: part,
+    });
+    // keepalive so a verdict given on the way out of the page still leaves.
+    try { fetch(VOTE_TOPIC, { method:'POST', body, keepalive:true }).catch(()=>{}); } catch {}
+  });
+}
+
 const voteOf = cam => (cam && votes[camKey(cam)]?.vote) || 0;
 
 /* Deliberately gentle, and it only skews the order inside a cycle, exactly
@@ -1281,17 +1327,17 @@ const voteWeight = cam => voteOf(cam) > 0 ? 1.4 : 1;
 const voteList = () => Object.entries(votes).map(([key, v]) => ({ key, ...v }));
 
 let publishTimer = null;
+/* Slim and split, for the reason given at postChunks: a thumb is kept for
+   good and never expires, so this ledger only grows, and at full records it
+   would quietly cross ntfy's inline limit somewhere around forty thumbs and
+   stop being readable. The key resolves against cameras.json; the name is
+   carried anyway so a ledger can be read by eye. */
 function publishVotes(){
   const list = voteList();
-  const body = JSON.stringify({
-    app: 'roundtrip', kind: 'cam-votes', device: deviceId,
-    at: new Date().toISOString(),
-    up:   list.filter(v => v.vote > 0).length,
-    down: list.filter(v => v.vote < 0).length,
-    votes: list,
-  });
-  // keepalive so a vote cast on the way out of the page still leaves.
-  try { fetch(VOTE_TOPIC, { method:'POST', body, keepalive:true }).catch(()=>{}); } catch {}
+  postChunks('cam-votes', 'votes',
+    list.map(v => ({ k: v.key, n: v.name, v: v.vote, t: shortAt(v.at) })),
+    { up:   list.filter(v => v.vote > 0).length,
+      down: list.filter(v => v.vote < 0).length });
 }
 
 function saveVotes(){
@@ -1300,9 +1346,13 @@ function saveVotes(){
   publishTimer = setTimeout(publishVotes, 1200);
 }
 
-// Send what this browser knows a little after every load, so a ledger stays
-// readable through a week in which nothing new is voted on.
-setTimeout(() => { if (Object.keys(votes).length) publishVotes(); }, 8000);
+/* Sent a little after every load, so a ledger stays readable through a week
+   in which nothing new is voted on - and now sent even when there is nothing
+   to say, because the silence was ambiguous: a device with no thumbs looked
+   exactly like a device that had not been switched on for a day. An empty
+   ledger with a device and a time in it is the one cheap way a reader can
+   tell those apart, and it costs a few hundred bytes. */
+setTimeout(publishVotes, 8000);
 
 function saveRejects(){
   try { localStorage.setItem('et45.rejects', JSON.stringify([...state.rejects])); } catch {}
@@ -1482,14 +1532,16 @@ const offList = () => Object.entries(deadLog)
   .map(([key, v]) => ({ key, ...v }));
 const publishOffline = () => send('cam-offline', offList());
 
+const slim = (kind, c) => kind === 'cam-dead'
+  ? { k: c.key, n: c.name, c: c.code, t: shortAt(c.at) }
+  : { k: c.key, n: c.name, t: shortAt(c.at),
+      s: [['offline', c.offline], ['replay', c.replay], ['stalls', c.stalls]]
+           .filter(([, n]) => n).map(([w, n]) => w + 'x' + n).join(' ') };
+
 function send(kind, list){
   if (!list.length) return;
-  const body = JSON.stringify({
-    app: 'roundtrip', kind, device: deviceId,
-    at: new Date().toISOString(), [kind === 'cam-dead' ? 'dead' : 'offline']: list.length,
-    cams: list,
-  });
-  try { fetch(VOTE_TOPIC, { method:'POST', body, keepalive:true }).catch(()=>{}); } catch {}
+  postChunks(kind, 'cams', list.map(c => slim(kind, c)),
+             { [kind === 'cam-dead' ? 'dead' : 'offline']: list.length });
 }
 deadLoad();
 /* The retiring happened at load and nowhere else, which is no use at all to a

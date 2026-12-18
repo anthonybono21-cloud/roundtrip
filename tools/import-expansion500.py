@@ -259,6 +259,14 @@ def inspect_candidate(c, now, max_age_days=2, include_reviewed_reserves=False):
         reasons.append("Search tags need a researched indoor/outdoor/underwater classification")
     if not (c.get("watch_url") or c.get("source_url")):
         reasons.append("Public operator/watch source missing")
+    # A missing bearing would let this stream qualify in every season.
+    view = c.get("sunset_view")
+    if view is not None and view is not False:
+        if (not isinstance(view, dict) or not number(view.get("heading"), 0, 360)
+                or view["heading"] == 360 or not number(view.get("fov"), 0, 360)
+                or view["fov"] == 0 or not number(view.get("early_minutes", 0), 0, 120)
+                or set(view) - {"heading", "fov", "early_minutes"}):
+            reasons.append("Invalid sunset viewing geometry")
     if c.get("replay") is True or v.get("replay") is True or c.get("kind") in {"image", "snapshot"}:
         return "rejected", ["Replay/static image is outside this expansion"]
     return ("reserve", reasons) if reasons else ("accepted", [])
@@ -305,7 +313,7 @@ def normalize(c, source_file):
         record["url"] = canonical_hls(c["url"])
     for key in ("physical_scene_id", "scene_id", "canonical_scene_id", "previous_video_ids",
                 "replaces_video_id", "previous_video_id", "active_local_hours_hint", "seasonal_hint",
-                "attribution_url", "attribution_text"):
+                "attribution_url", "attribution_text", "sunset_view"):
         if c.get(key) is not None:
             record[key] = copy.deepcopy(c[key])
     return public_value(record)

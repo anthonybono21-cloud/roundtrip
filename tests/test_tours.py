@@ -80,3 +80,41 @@ class TourPicker(unittest.TestCase):
         self.load('?tours=0')
         self.assertTrue(self.page.evaluate(
             "!Roundtrip.tours && !Roundtrip.parts().atmo && !Roundtrip.flightStats().enabled"))
+
+    def test_regional_handoff_and_skip_during_climb(self):
+        self.load('?tours=1')
+        p = self.page
+        p.wait_for_function('!!Roundtrip.state.displayed')
+        p.evaluate("""() => {
+          const r = window.r = Roundtrip;
+          Object.assign(r.CFG,{depart:.18,retreat:1.8,settle:.01,reveal:.02,adGrace:0,dwell:600});
+          const find = id => r.state.cams.find(c=>c.video_id===id);
+          window.a=find('UQi7qfK-r5c');
+          window.b=find('Sb6v9lXIDjc');
+          window.c=find('SGLQsmQ-smY');
+          r.playSet([a,b],'Hawaii');
+        }""")
+        p.wait_for_function("r.state.phase==='live' && r.state.cam===a")
+        self.assertEqual(p.evaluate("r.state.journey.mode"), 'classic')  # offline tiles
+        p.evaluate("r.CFG.dwell=0")
+        p.wait_for_function("r.state.regionalTarget===b")
+        p.evaluate("r.CFG.dwell=600")
+        p.wait_for_function("r.state.phase==='live' && r.state.cam===b")
+        self.assertLess(p.evaluate("r.state.from.r"), 1.05)
+        self.assertEqual(p.locator("#live iframe").count(), 1)
+        p.evaluate("r.requestDive(a)")
+        p.wait_for_function("r.state.regionalTarget===a")
+        p.evaluate("r.clearSet(true);r.requestDive(c)")
+        p.wait_for_function("r.state.phase==='live' && r.state.cam===c")
+        self.assertEqual(p.evaluate("r.state.from.r"), 2.7)
+        self.assertFalse(p.evaluate("!!r.state.regionalTarget"))
+        self.assertEqual(p.locator("#live iframe").count(), 1)
+        self.assertEqual(p.locator('#approach').evaluate("el=>el.style.opacity"), '0')
+
+    def test_flight_opt_out_preserves_tours(self):
+        self.load('?tours=1&flights=0')
+        p = self.page
+        p.wait_for_function('!!Roundtrip.state.displayed')
+        p.evaluate('Roundtrip.beginDive(Roundtrip.state.cams[0])')
+        self.assertTrue(p.evaluate('!!Roundtrip.tours && !Roundtrip.state.journey.mode'))
+        self.assertEqual(p.evaluate('Roundtrip.parts().detail.length'), 4)

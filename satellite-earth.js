@@ -1,6 +1,6 @@
 // Real GeoColor pixels reprojected to the geographic globe. Satellite images
 // already contain their day/night lighting and clouds: never light them twice.
-export async function createSatelliteEarth({ THREE, renderer, scene, altitude, sunDir, lite = false, realistic = false, canInstall = () => true }) {
+export async function createSatelliteEarth({ THREE, renderer, scene, altitude, sunDir, lite = false, realistic = false, flights = false, canInstall = () => true }) {
   // Keep the existing shaders and draw count on low-power players.
   const atmosphere = realistic && !lite;
   const root = new URL('./assets/satellite/', import.meta.url);
@@ -109,6 +109,9 @@ export async function createSatelliteEarth({ THREE, renderer, scene, altitude, s
         float regional=hasConus*smoothstep(0.,.025,edge)*step(.00001,p.z)
           *(1.-smoothstep(.30,.95,altitude));
         color=mix(color,texture2D(conus,clamp(uv,0.,1.)).rgb,regional);
+        ${flights && atmosphere ? `// Trade coarse cloud pixels for the underlying
+        // globe as the regional mosaic comes into focus.
+        color=mix(base,color,smoothstep(.095,.72,altitude));` : ''}
         ${surfaceEffects}
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>

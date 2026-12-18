@@ -295,6 +295,11 @@ import { createSpaceScene } from './space-scene.js';
 import { createJourney, createRetreat } from './journey.js';
 import { mountDirectVideo } from './live-video.js';
 import { createTileLoader } from './tile-loader.js';
+import { createTerrain } from './terrain.js';
+import { createFlightTuner } from './flight-tuning.js';
+import { createSunsetPlanner } from './sunset.js';
+import { createTourDeck } from './tour-deck.js';
+import { createTours } from './tours.js';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Roundtrip — orbit-to-camera viewer for the ET45 desk app, entirely on free data.
@@ -306,7 +311,7 @@ import { createTileLoader } from './tile-loader.js';
    ───────────────────────────────────────────────────────────────────────────*/
 
 /* Kept in Roundtrip.build for diagnostics, outside the viewing experience. */
-const BUILD = 'Clean viewer · 2026-09-18';
+const BUILD = 'Sunset tours · 2026-12-18';
 
 const CFG = {
   dwell:        90,     // seconds on a live feed before moving on
@@ -526,10 +531,13 @@ async function imageryMosaic(lat, lng, halfM, z, consumer){
       const src = await overlaySource();
       if (!src || consumer.cancelled) return;
       const jobs2 = [];
-      for (let x=x0; x<=x1; x++) for (let y=y0; y<=y1; y++){
-        jobs2.push(loadImage(src.url(z,wrapX(x),y), consumer)
+      // Coarser labels cover multiple imagery tiles without changing the base.
+      const level = Math.max(0,z-consumer.labelShift), scale = 2**(z-level), world=2**level;
+      for (let x=Math.floor(x0/scale); x<=Math.floor(x1/scale); x++)
+      for (let y=Math.floor(y0/scale); y<=Math.floor(y1/scale); y++){
+        jobs2.push(loadImage(src.url(level,(x%world+world)%world,y), consumer)
           .then(im => { if(consumer.cancelled)return;
-                        ctx.drawImage(im,(x-x0)*256,(y-y0)*256,256,256);
+                        ctx.drawImage(im,(x*scale-x0)*256,(y*scale-y0)*256,256*scale,256*scale);
                         if (marks.onPaint) marks.onPaint(); })
           .catch(()=>{}));            // no tile there is normal: open sea, or past the cache
       }
@@ -551,6 +559,15 @@ async function imageryMosaic(lat, lng, halfM, z, consumer){
 // is a quarter of the pixels for a chip that was spending 300ms on each frame.
 const LITE = !!window.RoundtripTV?.lite;
 const PIXEL_CAP = LITE ? 1 : 2;
+// Keep unattended displays on their current settings unless enrolled.
+const options = new URLSearchParams(location.search);
+const toursOn = !window.RoundtripTV?.on && (options.has('tours')
+  ? options.get('tours')==='1' : !!window.RoundtripSearch?.touch);
+const realistic = toursOn && !LITE && options.get('earth')!=='0';
+const relief = realistic && options.get('relief')!=='0';
+const terrain = createTerrain({enabled:relief});
+const tuning = createFlightTuner({enabled:toursOn && !LITE && options.get('tune')!=='0',
+  dpr: LITE ? 1 : devicePixelRatio});
 const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, PIXEL_CAP));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -607,8 +624,9 @@ const uTime  = { value: 0 };       // seconds, for the city-light flicker
 
 let satelliteEarth, celestial;
 async function buildSpace(progress){
-  satelliteEarth = await createSatelliteEarth({ THREE, renderer, scene:space, altitude:camAlt, sunDir, lite:LITE, canInstall:()=>state.phase==='boot' || (state.phase==='live' && state.liveOn) });
+  satelliteEarth = await createSatelliteEarth({ THREE, renderer, scene:space, altitude:camAlt, sunDir, lite:LITE, realistic, canInstall:()=>state.phase==='boot' || (state.phase==='live' && state.liveOn) });
   earth = satelliteEarth.mesh;
+  atmo = satelliteEarth.atmo;
   progress(.65);
   celestial = await createSpaceScene({ THREE, scene:space, camera:spaceCam, pixelCap:PIXEL_CAP });
   stars = celestial.group;
@@ -631,9 +649,16 @@ function buildDetail(){
           gl_Position=projectionMatrix*viewMatrix*w; }`,
       fragmentShader:`
         uniform sampler2D map; uniform float fade;
+        uniform vec3 sunDir;
         varying vec2 vUv; varying vec3 vW;
         void main(){
           vec3 c=texture2D(map,vUv).rgb;
+          ${realistic ? `
+          // Only the daytime survey layer needs twilight grading.
+          float light=dot(normalize(vW),sunDir);
+          vec3 tint=mix(vec3(.33,.41,.56),vec3(1.),smoothstep(-.10,.16,light));
+          c*=tint+vec3(.14,.035,0.)*(1.-smoothstep(0.,.14,abs(light)));
+          ` : ''}
           float edge=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y));
           gl_FragColor=vec4(c,fade*smoothstep(0.0,0.09,edge));
           #include <colorspace_fragment>
@@ -663,7 +688,8 @@ function detailTexture(canvas){
   renderer.initTexture(t);return t;
 }
 function prepareDetail(pose, priority=0){
-  const key=`${pose.lat},${pose.lng}`;
+  const {labelShift}=tuning.profile();
+  const key=`${pose.lat},${pose.lng},${labelShift}`;
   if(preparedDetail?.key===key){
     preparedDetail.consumer.priority=Math.max(priority,preparedDetail.consumer.priority);
     tileLoader.prune();return preparedDetail.promise;
@@ -671,7 +697,11 @@ function prepareDetail(pose, priority=0){
   if(preparedDetail)preparedDetail.consumer.cancelled=true;
   tileLoader.prune();
   preparedDetail?.promise.then(rows=>rows.forEach(row=>row?.preparedTexture?.dispose()));
-  const consumer={cancelled:false,priority};
+  const consumer={cancelled:false,priority,labelShift};
+  // Share one height field across both close levels. Never wait for it
+  // after the imagery is ready, or move an already displayed surface.
+  let heights=null;
+  if(relief)terrain.load(pose,consumer).then(sample=>{heights=sample;}).catch(()=>{});
   const promise=Promise.all(DETAIL_LEVELS.map(async lv=>{
     const halfM=lv.spanDeg/2*111320;
     const z=fitZoom(pose.lat,pose.lng,halfM,lv.budget,lv.maxZ);
@@ -685,19 +715,23 @@ function prepareDetail(pose, priority=0){
       return mosaic;
     } catch {return null;}
   }));
-  preparedDetail={key,promise,consumer};return promise;
+  preparedDetail={key,promise,consumer,get heights(){return heights;}};return promise;
 }
 async function stageDetail(pose){
   const generation=++detailGeneration;
-  const mosaics=await prepareDetail(pose,1);
-  if(generation!==detailGeneration) return;
+  const pending=prepareDetail(pose,1);
+  const prep=preparedDetail;
+  const mosaics=await pending;
+  if(generation!==detailGeneration || prep.consumer.cancelled) return;
+  const heights=prep.heights;
   for(const [i,mesh] of detail.entries()){
     const mosaic=mosaics[i];
     if(!mosaic){mesh.visible=false;continue;}
     const {west,east,north,south}=mosaic.bounds;
-    const seg=i===0?128:i===1?96:64;
+    const seg=i===0?128:(i===1 || heights)?96:64;
     const geometry=new THREE.SphereGeometry(1,seg,seg,
       (west+180)*DEG,(east-west)*DEG,(90-north)*DEG,(north-south)*DEG);
+    mesh.userData.relief=i>=2 && terrain.apply(geometry,mosaic.bounds,heights);
     const t=mosaic.preparedTexture || detailTexture(mosaic.canvas);
     mosaic.preparedTexture=null; // ownership moves from the preload to the mesh
     mesh.geometry.dispose();mesh.geometry=geometry;
@@ -737,13 +771,21 @@ function buildPins(cams){
 }
 
 /* Where a dive ends, in globe space. */
-function arrivalPose(pose){
-  // Where the globe camera comes to a stop before the feed takes over. There
-  // is no ground stage to hand to any more, so this is simply the closest the
-  // globe is worth looking at: the day texture is 4096 across, about 10km a
-  // pixel, so anything nearer than a couple of thousand kilometres is mush. It
-  // stops where the place is clearly the subject and the curve of the earth is
-  // still in shot, and the feed crossfades over it there.
+function arrivalPose(pose,view){
+  if (relief && !reducedMotion.matches && pose.view!=='topdown'){
+    // A short setback makes parallax visible. Where no reliable bearing
+    // is known, use north-up rather than inventing a camera direction.
+    const heading = view?.heading ?? (pose.confidence==='low' ? null : pose.heading);
+    const angle = (Number.isFinite(heading) ? heading : 0)*DEG;
+    const centre = latLngToVec3(pose.lat,pose.lng,1);
+    const east = new THREE.Vector3(-Math.sin(pose.lng*DEG),0,-Math.cos(pose.lng*DEG));
+    const up = new THREE.Vector3().crossVectors(centre,east).multiplyScalar(Math.cos(angle))
+      .addScaledVector(east,Math.sin(angle));
+    const eye = centre.clone().addScaledVector(up,-4600/R_EARTH).normalize();
+    return {lat:Math.asin(eye.y)/DEG,lng:Math.atan2(-eye.z,eye.x)/DEG,alt:CFG.arriveR*R_EARTH,
+      look:centre,up,fov:40};
+  }
+  // The original vertical approach for Lite, reduced motion and overhead views.
   return {
     lat: pose.lat, lng: pose.lng, alt: CFG.arriveR * R_EARTH,
     pos:  latLngToVec3(pose.lat, pose.lng, 1 + CFG.arriveR),
@@ -1125,6 +1167,7 @@ function setCovered(covered){
   if(suspend===state.suspended)return;
   state.suspended=suspend;
   if(suspend){
+    if(state.phase==='depart')tuning.end(false);
     suspendedAt=clock();ytCmd('pauseVideo');liveFrame?.pause?.();
   }else{
     const elapsed=clock()-suspendedAt;
@@ -1138,8 +1181,11 @@ document.addEventListener('visibilitychange',()=>setCovered(externalCover));
 const Search = window.RoundtripSearch || null;
 try { state.rejects = new Set(JSON.parse(localStorage.getItem('et45.rejects')||'[]')); } catch {}
 
-const setPhase = p => { state.phase = p; state.t0 = clock(); $('#phase').textContent = p;
-                        paintVote(); };
+const setPhase = p => {
+  if (state.phase==='depart') tuning.end(p==='settle');
+  state.phase = p; state.t0 = clock(); $('#phase').textContent = p;
+  paintVote();
+};
 const clock = () => performance.now()/1000;
 const phaseT = dur => clamp((clock()-state.t0)/dur, 0, 1);
 
@@ -1179,17 +1225,17 @@ const camKey = c => c.video_id || c.url || c.name;
    entry may carry its own `weekdays` for a set that only runs some days,
    and falls back to the camera's. */
 const DAYNAMES = ['sun','mon','tue','wed','thu','fri','sat'];
-function onDay(list, zone, wrapped){
+function onDay(list, zone, wrapped, date){
   if (!Array.isArray(list) || !list.length) return true;
   const want = new Set(list.map(d => String(d).slice(0,3).toLowerCase()));
   const today = new Intl.DateTimeFormat('en-US',
-    { weekday:'short', timeZone:zone }).format(now()).slice(0,3).toLowerCase();
+    { weekday:'short', timeZone:zone }).format(date).slice(0,3).toLowerCase();
   const i = DAYNAMES.indexOf(today);
   if (i < 0) return true;                    // unreadable day: show the camera
   return want.has(DAYNAMES[wrapped ? (i + 6) % 7 : i]);
 }
 
-function isLiveNow(cam){
+function isLiveNow(cam, date=now()){
   const w = cam.live_window;
   if (!w) return true;
   const zone = w.tz || w.timezone || cam.timezone || 'UTC';
@@ -1199,17 +1245,17 @@ function isLiveNow(cam){
   try {
     if (w.season?.from && w.season?.to){
       const md = new Intl.DateTimeFormat('en-CA',
-        { month:'2-digit', day:'2-digit', timeZone:zone }).format(now()).replace('-','-');
+        { month:'2-digit', day:'2-digit', timeZone:zone }).format(date).replace('-','-');
       if (!within(md, w.season.from, w.season.to)) return false;
     }
     const hm = new Intl.DateTimeFormat('en-GB',
-      { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:zone }).format(now());
+      { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:zone }).format(date);
     if (from && to && !within(hm, from, to)) return false;
     // Wrapped means the clock is in the small-hours half of a window that ran
     // past midnight, so the day it belongs to is yesterday: a venue open
     // Friday 20:00 to 02:00 is still on air at one on a Saturday morning it
     // is otherwise closed.
-    if (!onDay(w.weekdays, zone, !!(from && to && from > to && hm < to))) return false;
+    if (!onDay(w.weekdays, zone, !!(from && to && from > to && hm < to), date)) return false;
     // A venue with published set times has gaps inside its opening hours. Those
     // gaps are an empty stage, which is the whole reason for the window, so a
     // camera that lists sets has to be inside one of them, not just inside the
@@ -1217,7 +1263,7 @@ function isLiveNow(cam){
     if (Array.isArray(w.sets) && w.sets.length && !w.sets.some(t => {
           const a = t.from || t.start, b = t.to || t.end;
           return within(hm, a, b)
-              && onDay(t.weekdays || w.weekdays, zone, !!(a > b && hm < b));
+              && onDay(t.weekdays || w.weekdays, zone, !!(a > b && hm < b), date);
         })) return false;
   } catch { return true; }        // a bad zone should not hide a camera
   return true;
@@ -1668,7 +1714,7 @@ function shuffledBag(){
     if (only.length) kept = only; else clearSet();   // set emptied by rejects
   }
   // Prefer the ones actually on air, but never end up with nothing to show.
-  const onAir = kept.filter(isLiveNow);
+  const onAir = kept.filter(c=>isLiveNow(c));
   const pool = onAir.length ? onAir : kept;
   return pool
     .map(c => ({ c, k: Math.pow(Math.random(), 1/(lightWeight(c)*voteWeight(c)*adWeight(c))) }))
@@ -1677,8 +1723,22 @@ function shuffledBag(){
 }
 
 let bag = [], upNext = null;
+let tours=null, deck=null, retryAt=0, checkWindowAt=0;
+function playTour(spec){
+  if(!deck?.configure(spec))return false;
+  state.set=null;
+  state.setLabel=deck.active.label;
+  bag=[]; upNext=queued=prefetched=null;
+  Search?.showSet('',0);
+  togglePinned(false);
+  tours.sync();
+  retryAt=checkWindowAt=0;
+  requestDive(pickNext());
+  return true;
+}
 
 function drawNext(){
+  if(deck?.active)return deck.draw(now(),state.cam);
   for (let cycle = 0; cycle < 2; cycle++){
     while (bag.length){
       const c = bag.shift();
@@ -1700,8 +1760,10 @@ function peekNext(){
   return upNext;
 }
 function pickNext(){
-  if (queued){ const c = queued; queued = null; return c; }
-  if (upNext){ const c = upNext; upNext = null; return c; }
+  // A window can close while a feed buffers or its successor preloads.
+  const valid=c=>!deck?.active || deck.available(c,now());
+  if (queued){ const c = queued; queued = null; if(valid(c))return c; }
+  if (upNext){ const c = upNext; upNext = null; if(valid(c))return c; }
   return drawNext();
 }
 
@@ -1724,7 +1786,15 @@ function prefetchNext(){
    from the globe halfway down is a visible cut. */
 let queued = null;
 function requestDive(cam){
-  if (!cam) return;
+  if (!cam){
+    if(deck?.active){
+      queued=null;
+      retryAt=clock()+5;
+      tours.sync(true);
+      backToOrbit();
+    }
+    return;
+  }
   if (state.phase === 'orbit') beginDive(cam);
   else { queued = cam; if (state.phase !== 'retreat') backToOrbit(); }
 }
@@ -1741,7 +1811,7 @@ function pushHistory(cam){
   hist.push(cam);
   if (hist.length > HIST_MAX) hist.shift();
 }
-const canGoBack = () => hist.length >= 2;
+const canGoBack = () => hist.length >= 2 && (!deck?.active || deck.available(hist[hist.length-2],now()));
 function divePrev(){
   if (!canGoBack()) return;
   hist.pop();
@@ -1766,6 +1836,7 @@ function togglePinned(force){
 /* Narrow the rotation to a set of cameras, or drop back to all of them. */
 function playSet(list, label){
   if (!list || list.length < 2) return;
+  if (deck?.active) clearSet(true);
   state.set = new Set(list.map(camKey));
   state.setLabel = label || 'set';
   bag = []; upNext = null; prefetched = null;
@@ -1774,7 +1845,11 @@ function playSet(list, label){
   requestDive(list[0]);
 }
 function clearSet(quiet){
-  if (!state.set) return false;
+  if (!state.set && !deck?.active) return false;
+  deck?.clear();
+  tours?.sync();
+  retryAt=0;
+  queued=prefetched=null;
   state.set = null; state.setLabel = '';
   bag = []; upNext = null;
   Search?.showSet('', 0);
@@ -1783,7 +1858,12 @@ function clearSet(quiet){
 }
 
 function beginDive(cam){
-  if (!cam) return;
+  if (!cam) {
+    if (deck?.active) requestDive(null);
+    return;
+  }
+  if(deck?.active)tours.sync();
+  retryAt=0;
   if (mapState.on) exitPinMap(mapState.returnTo);
   if (cam === prefetched) prefetched = null;
   pushHistory(cam);
@@ -1796,11 +1876,14 @@ function beginDive(cam){
     p.scale.setScalar(on ? 0.034 : 0.019);
   });
   state.from = { ...state.orbit };
-  state.arrive = arrivalPose(cam.pose);
+  state.arrive = arrivalPose(cam.pose,cam.sunset_view);
   state.from = state.displayed || {...state.orbit,look:{x:0,y:0,z:0},fov:38};
   state.journey = createJourney({from:state.from,to:state.arrive,restR:CFG.restR});
   state.departDur = reducedMotion.matches ? 0.01 : CFG.depart;
   state.departP = 0;
+  const {pixelCap}=tuning.begin();
+  const ratio=Math.min(devicePixelRatio,PIXEL_CAP,pixelCap);
+  if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
   state.lastT = clock();
   state.ready = false;
   const destination=cam;
@@ -1861,17 +1944,24 @@ function tick(){
   // Video playback has its own clock. No 60Hz globe work while it covers us.
   if(document.hidden || state.suspended){setTimeout(tick,250);return;}
   if(state.phase==='live' && state.liveOn)setTimeout(tick,100);
+  else if(retryAt && state.phase==='orbit' && !mapState.on)setTimeout(tick,65);
   else requestAnimationFrame(tick);
 
+  if (deck?.active?.kind==='sunset' && state.phase!=='orbit' && state.phase!=='retreat' &&
+      !state.pinned && clock()>=checkWindowAt) {
+    checkWindowAt=clock()+2;
+    if(!deck.available(state.cam,now()))backToOrbit();
+  }
   switch (state.phase){
     case 'orbit':
       // A dive asked for from the map, or a return to the map after one.
       if (mapState.enterOnOrbit && !queued){ mapState.enterOnOrbit = false; enterPinMap(); }
       if (queued) beginDive(pickNext());
-      else if (!state.pinned && !mapState.on && clock()-state.t0 > CFG.orbitDwell)
+      else if (!state.pinned && !mapState.on && clock()>=retryAt && clock()-state.t0 > CFG.orbitDwell)
         beginDive(pickNext());
       break;
     case 'depart': {
+      tuning.frame();
       // The zoom out of orbit and down through the imagery. It holds off a
       // little near the bottom if the mosaics are still arriving, because
       // reaching the end before they do is how you land on a blurred globe.
@@ -1926,7 +2016,12 @@ function tick(){
       break;
     case 'live':
       if (deadStalled()) break;
-      if (!state.pinned && clock()-state.t0 > CFG.dwell) backToOrbit();
+      if (!state.pinned && clock()-state.t0 > CFG.dwell){
+        // Hold a sole eligible stream without reconnecting it every 90 s.
+        if(deck?.active && peekNext()===state.cam && deck.available(state.cam,now())){
+          upNext=null;state.t0=clock();
+        }else backToOrbit();
+      }
       break;
     case 'retreat': {
       const t = phaseT(reducedMotion.matches ? 0.3 : CFG.retreat);
@@ -2236,6 +2331,7 @@ function focusStep(dx, dy){
 function pickPin(p){
   if (!p) return;
   const cam = p.userData.cam;
+  if(deck?.active)clearSet(true);
   mapState.returnTo = true;
   exitPinMap(true);
   requestDive(cam);
@@ -2381,7 +2477,7 @@ addEventListener('keydown', e => {
   const k = e.key;
   // While the search box is open every key is typing, and it handles its
   // own Escape, arrows and Enter.
-  if (Search?.isOpen()) return;
+  if (Search?.isOpen() || tours?.isOpen()) return;
   // The action strip gets first refusal on arrows, Enter and Back while it
   // is up, so a remote can drive it without the app's shortcuts firing
   // underneath.
@@ -2471,7 +2567,7 @@ Menu?.init({
 
     { id:'stay', label:'Stay', icon:'stay', toggle:true, close:false,
       run: () => togglePinned(),
-      state: () => ({ pressed: state.pinned, disabled: !state.cam,
+      state: () => ({ pressed: state.pinned, disabled: !state.cam || !!retryAt,
                       title: state.pinned ? 'Staying here. Press to let it move on'
                                           : 'Stay on this one' }) },
 
@@ -2483,9 +2579,9 @@ Menu?.init({
                       title: audio.on ? 'Sound is on. Press for silence'
                                       : 'Silent. Press for the camera\u2019s own sound' }) },
 
-    { id:'search', label:'Search', icon:'search',
-      run: () => Search?.open(''),
-      state: () => ({ hidden: !Search, title:'Search places, scenes and tags' }) },
+    { id:'search', label:toursOn?'Tours':'Search', icon:'search',
+      run: () => tours ? tours.open() : Search?.open(''),
+      state: () => ({ hidden: !Search, title:toursOn?'Tours, countries and search':'Search places, scenes and tags' }) },
 
     { id:'up', label:'Good', icon:'up', toggle:true, close:false,
       run: () => castVote(1),
@@ -2545,9 +2641,9 @@ addEventListener('pointerdown', e => {
   // While the pin map is up, the globe itself is the control: a press is a
   // drag or a pick, not a call for the strip. Back or Escape leaves the map.
   if (mapState.on) return;
-  if (Search?.isOpen()) return;
+  if (Search?.isOpen() || tours?.isOpen()) return;
   const t = e.target;
-  if (t && t.closest && t.closest('#rt-menu,#rt-search,#rt-mag')) return;
+  if (t && t.closest && t.closest('#rt-menu,#rt-search,#rt-mag,#rt-tours,#rt-tour-status')) return;
   Menu.isOpen() ? Menu.close() : Menu.open();
 }, { passive:true });
 
@@ -2592,7 +2688,9 @@ const progress = v => { bar.style.width = (v*100)+'%'; };
     $('#attrib').innerHTML =
       `Globe: ${satelliteEarth?.status.mode === 'geocolor' ? 'NOAA/CIRA GeoColor · JMA · EUMETSAT' : 'NASA Blue Marble'}<br>${CFG.imagery.credit}`
       + (overlayCredit ? ` &middot; ${overlayCredit}` : '')
-      + (clouds ? `<br>${clouds.credit()}` : '');
+      + (clouds ? `<br>${clouds.credit()}` : '')
+      + (relief ? `<br><a style="color:inherit" href="${terrain.attribution}" target="_blank" rel="noopener noreferrer">${terrain.credit}</a>` : '')
+      + (toursOn ? '<br>Tour artwork · Unsplash' : '');
     const source = state.cam?.attribution_url;
     if(source){
       try {
@@ -2621,9 +2719,16 @@ const progress = v => { bar.style.width = (v*100)+'%'; };
     isLiveNow,
     // The magnifier folds into the action strip, which carries a Search item.
     mag: false,
-    onPick: cam => requestDive(cam),
+    onPick: cam => { if(deck?.active)clearSet(true);requestDive(cam); },
     onPlaySet: (list, label) => playSet(list, label),
   });
+  if(toursOn){
+    const planner=createSunsetPlanner({cams:state.cams,sunPosition});
+    deck=createTourDeck({cams:state.cams,planner,eligible:(c,date)=>!isDropped(c) && isLiveNow(c,date)});
+    tours=createTours({deck,now,total:state.cams.length,current:()=>state.setLabel,
+      play:playTour,reset:()=>{clearSet();togglePinned(false);skipNext();},
+      search:()=>Search?.open('',true),browse:()=>Search?.open('')});
+  }
   buildDetail();
   resize();
   progress(1);
@@ -2631,7 +2736,7 @@ const progress = v => { bar.style.width = (v*100)+'%'; };
   setTimeout(()=>$('#boot').classList.add('gone'), 260);
   // Show the strip once on the way in, so the gesture teaches itself; it
   // fades out on its own like any other time.
-  setTimeout(()=>Menu?.open(), 900);
+  setTimeout(()=>{if(!tours?.isOpen() && !Search?.isOpen())Menu?.open();}, 900);
 
   // Handle for the console: Roundtrip.dive('Rialto') jumps straight to a
   // camera, Roundtrip.CFG tunes timings live while you watch.
@@ -2640,6 +2745,7 @@ const progress = v => { bar.style.width = (v*100)+'%'; };
     // Preview another moment: ET45.setTime('2026-09-17T06:20:00Z'), or null to
     // go back to the real clock.
     setTime: iso => { timeWarp = iso ? (new Date(iso) - Date.now()) : 0;
+                      lastSunUpdate=-Infinity;retryAt=checkWindowAt=0;
                       return now().toISOString(); },
     now,
     parts: () => ({ space, spaceCam, earth, atmo, stars, pins, detail, satelliteEarth, celestial, renderer }),
@@ -2680,6 +2786,7 @@ const progress = v => { bar.style.width = (v*100)+'%'; };
     // Roundtrip.find('beach') is what the search box runs.
     find: q => (Search ? Search.search(q).map(r => r.cam.name) : []),
     search: Search, playSet, clearSet, requestDive,
+    tours,deck,playTour,flightStats:tuning.stats,
     // What the Fire TV remote drives (tv.js). backToOrbit is Escape,
     // hold is the Space bar, note puts a line on screen.
     backToOrbit, note, setCovered,

@@ -1,6 +1,8 @@
 // Real GeoColor pixels reprojected to the geographic globe. Satellite images
 // already contain their day/night lighting and clouds: never light them twice.
-export async function createSatelliteEarth({ THREE, renderer, scene, altitude, sunDir, lite = false, canInstall = () => true }) {
+export async function createSatelliteEarth({ THREE, renderer, scene, altitude, sunDir, lite = false, realistic = false, canInstall = () => true }) {
+  // Keep the existing shaders and draw count on low-power players.
+  const atmosphere = realistic && !lite;
   const root = new URL('./assets/satellite/', import.meta.url);
   const placeholder = new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);
   placeholder.needsUpdate = true;
@@ -64,6 +66,28 @@ export async function createSatelliteEarth({ THREE, renderer, scene, altitude, s
         return vec4(texture2D(image,clamp(uv,0.,1.)).rgb,p.z*inside);
       }
 `;
+  // A moving water reflection, not another diffuse light on the satellite.
+  // Blue Marble's deep blue water must also be clear in the *current* image.
+  // The rough specular lobe follows the Sun and the eye. Suppress it over
+  // clouds, existing bright glints, ice, and the destination tile handoff.
+  const surfaceEffects = atmosphere ? `
+        vec3 eye=normalize(cameraPosition-world);
+        float orbit=smoothstep(.08,.34,altitude);
+        float water=smoothstep(.002,.006,marble.b-max(marble.r,marble.g))
+                   *(1.-smoothstep(.006,.03,marble.r));
+        float clearWater=water*(1.-smoothstep(.012,.14,max(color.r,color.g)));
+        vec3 halfDir=eye+sunDir;
+        float nh=clamp(dot(n,halfDir)*inversesqrt(max(dot(halfDir,halfDir),.00001)),0.,1.);
+        float lobe=.0144/(1.-.9856*nh*nh);
+        float sunlit=smoothstep(.02,.3,dot(n,sunDir));
+        color+=vec3(.14,.122,.09)*lobe*lobe*clearWater*sunlit*orbit;
+        // Optical path grows rapidly towards the horizon. Keep night lights
+        // intact and fade to the close-up mosaics during the final approach.
+        float grazing=clamp(1.-dot(n,eye),0.,1.);
+        float day=smoothstep(-.15,.3,dot(n,sunDir));
+        float haze=(.059*day+.40*pow(grazing,3.)+.54*pow(grazing,13.))
+                   *(.12+.86*day)*orbit;
+  ` : '';
   const material = new THREE.ShaderMaterial({
     uniforms, toneMapped:false,
     vertexShader:`varying vec3 world; varying vec2 baseUv;
@@ -73,8 +97,8 @@ export async function createSatelliteEarth({ THREE, renderer, scene, altitude, s
         vec4 a=sampleDisk(disk0,spec0,n),b=sampleDisk(disk1,spec1,n),
           c=sampleDisk(disk2,spec2,n),d=sampleDisk(disk3,spec3,n),e=sampleDisk(disk4,spec4,n);
         float sum=a.a+b.a+c.a+d.a+e.a;
-        vec3 base=texture2D(fallback,baseUv).rgb;
-        base*=mix(.09,1.,smoothstep(-.12,.14,dot(n,sunDir)));
+        vec3 marble=texture2D(fallback,baseUv).rgb;
+        vec3 base=marble*mix(.09,1.,smoothstep(-.12,.14,dot(n,sunDir)));
         vec3 actual=(a.rgb*a.a+b.rgb*b.a+c.rgb*c.a+d.rgb*d.a+e.rgb*e.a)/max(sum,.000001);
         vec3 color=mix(base,actual,smoothstep(0.,.00012,sum));
         // The original regional image includes real state outlines. Blend it
@@ -85,8 +109,11 @@ export async function createSatelliteEarth({ THREE, renderer, scene, altitude, s
         float regional=hasConus*smoothstep(0.,.025,edge)*step(.00001,p.z)
           *(1.-smoothstep(.30,.95,altitude));
         color=mix(color,texture2D(conus,clamp(uv,0.,1.)).rgb,regional);
+        ${surfaceEffects}
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
+        ${atmosphere ? `// Match the transparent outer limb in display space.
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(.444,.681,.986,1.)).rgb,haze);` : ''}
       }`
   });
   // Lite. The shader above reprojects five disks for every pixel of every
@@ -170,6 +197,36 @@ export async function createSatelliteEarth({ THREE, renderer, scene, altitude, s
   }
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1,160,96),liteMaterial||material);
   mesh.name='geocolor-earth'; scene.add(mesh);
+  let atmo=null;
+  if(atmosphere){
+    // The opaque Earth depth-rejects the back of the shell, so only the thin
+    // ring against space needs to shade. Same geometry, no new texture or tick.
+    atmo=new THREE.Mesh(mesh.geometry,new THREE.ShaderMaterial({
+      uniforms:{sunDir:uniforms.sunDir,altitude}, side:THREE.BackSide,
+      transparent:true,depthTest:true,depthWrite:false,toneMapped:false,
+      vertexShader:`
+        varying vec3 shell;
+        void main(){
+          shell=position*1.024;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(shell,1.);
+        }`,
+      fragmentShader:`
+        varying vec3 shell; uniform vec3 sunDir; uniform float altitude;
+        void main(){
+          vec3 ray=normalize(shell-cameraPosition);
+          vec3 tangent=cameraPosition-ray*dot(cameraPosition,ray);
+          float height=max(0.,length(tangent)-1.);
+          float day=smoothstep(-.15,.3,dot(sunDir,normalize(tangent)));
+          float opacity=exp(-225.*height)*(.12+.86*day)
+                       *(1.-smoothstep(.014,.024,height))*smoothstep(.08,.34,altitude);
+          gl_FragColor=vec4(.08,.33,.96,opacity);
+          #include <colorspace_fragment>
+        }`
+    }));
+    atmo.name='earth-atmosphere';
+    atmo.renderOrder=-1; // after stars, Sun and Moon, before pins and tiles
+    scene.add(atmo);
+  }
   uniforms.fallback.value=await load(new URL('./assets/earth-day.jpg',import.meta.url).href).catch(()=>placeholder);
   // The fallback is the first visible surface and must also work when callers
   // start with canInstall=false. Subsequent satellite work uses the phase gate.
@@ -261,5 +318,5 @@ export async function createSatelliteEarth({ THREE, renderer, scene, altitude, s
     window.dispatchEvent(new Event('rt-credit'));
   }
   await refresh(true);
-  return {mesh,status,refresh,installPending};
+  return {mesh,atmo,status,refresh,installPending};
 }

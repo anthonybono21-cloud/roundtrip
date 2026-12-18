@@ -224,7 +224,7 @@
   // Keep a quality tag together after punctuation normalization. A lone
   // digit is intentionally not matched inside tags by the abbreviation rules.
   const PHRASES = new Set(
-    [...Object.keys(PLACES), ...Object.keys(SYNONYMS),
+    [...Object.keys(PLACES), ...Object.keys(SYNONYMS), 'always on', 'has sound',
      ...[0, 1, 2, 3, 4, 5].map(n => 'quality ' + n),
      ...[0, 1, 2, 3, 4, 5].map(n => 'score ' + n)].filter(k => k.includes(' ')));
   const PHRASE_MAX = [...PHRASES].reduce((m, k) => Math.max(m, k.split(' ').length), 0);
@@ -545,7 +545,7 @@
     } catch {}
     return q === '1';
   }
-  const touch = touchPreference();
+  const touch = touchPreference() || new URLSearchParams(location.search).get('tours')==='1';
 
   function fitPanel() {
     if (!open) return;
@@ -764,7 +764,7 @@
     e.stopPropagation();          // the app's shortcuts are not typing keys
   }
 
-  function show(prefill) {
+  function show(prefill, typing=false) {
     if (!root) return;
     open = true;
     root.classList.add('on');
@@ -773,7 +773,7 @@
     if (touch) {
       browseEl.scrollTop = 0;
       fitPanel();
-      root.focus({ preventScroll: true });
+      (typing ? input : root).focus({ preventScroll: true });
     } else {
       input.focus();
       input.select();
@@ -803,7 +803,7 @@
       if (!root) mount();
       return this;
     },
-    open: show, close, toggle,
+    open: show, close, toggle, touch,
     isOpen: () => open,
     showSet,
     search,                     // RoundtripSearch.search('beach') in the console

@@ -75381,10 +75381,10 @@
       "category": "harbour",
       "provider": "Auckland Viaduct View",
       "kind": "youtube",
-      "url": "https://www.youtube.com/embed/nLCMw_Fh0u0?autoplay=1&mute=1",
+      "url": "https://www.youtube.com/embed/wVtzYZkjQS8?autoplay=1&mute=1",
       "watch_url": "https://aucklandviaductview.co.nz/",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-18",
       "notes": "Score reflects observed nighttime view. Respect operator branding. ",
       "timezone": "Pacific/Auckland",
       "tags": [
@@ -75462,13 +75462,11 @@
         "visual_inspected": true
       },
       "validation": {
-        "checked_at": "2026-09-18T15:20:00Z",
+        "checked_at": "2026-12-18T02:03:33Z",
         "is_live": true,
         "playable": true,
-        "method": "Actual browser playback with advancing player clock and public iframe embed.",
-        "resolution": "1920x1080",
-        "motion_observed": true,
-        "limitations": "Brief night sample only; activity varies. No claim of continuous frequent action."
+        "method": "Muted embedded player on the replacement broadcast. Live picture advanced 48 seconds with a moving boat and wake near the marina.",
+        "motion_observed": true
       },
       "provenance": {
         "research_file": "oceania.json",
@@ -75479,14 +75477,14 @@
       },
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T15:20:00Z",
-        "method": "Actual browser playback with advancing player clock and public iframe embed.",
+        "checked": "2026-12-18T02:03:33Z",
+        "method": "Muted embedded player on the replacement broadcast. Live picture advanced 48 seconds with a moving boat and wake near the marina.",
         "embed": "verified",
         "embed_reason": "Positive source playback evidence; see validation."
       },
       "audio": "unknown",
       "ads": "unknown",
-      "video_id": "nLCMw_Fh0u0"
+      "video_id": "wVtzYZkjQS8"
     },
     {
       "name": "Lyall Bay, Wellington",
@@ -82503,6 +82501,763 @@
       "audio": "unknown",
       "ads": "unknown",
       "video_id": "dyX57HKeckg"
+    },
+    {
+      "name": "Ixtapa beach at Playa Poniente",
+      "location": "Ixtapa, Guerrero",
+      "country": "Mexico",
+      "category": "beach",
+      "provider": "Webcams de México / Canal 11",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/Xz7WNFEWdCY?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=Xz7WNFEWdCY",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Good evening color. The sun may fall outside the frame.",
+      "timezone": "America/Mexico_City",
+      "tags": [
+        "outdoor",
+        "mexico",
+        "zihuatanejo",
+        "pacific",
+        "ocean",
+        "coast",
+        "beachgoers",
+        "waves",
+        "surf",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "ixtapa",
+        "guerrero",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "mexico",
+        "zihuatanejo",
+        "pacific",
+        "ocean",
+        "coast",
+        "beachgoers",
+        "waves",
+        "surf",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "ixtapa",
+        "guerrero",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 17.6593,
+        "lng": -101.6027,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site of the Holiday Inn Resort Ixtapa identified in the camera overlay.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Waves broke along a busy arc of sand as people crossed the wet beach. The evening sky brightened at the right edge over the ocean, with no clear solar disk.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:48Z",
+        "source_url": "https://www.youtube.com/watch?v=Xz7WNFEWdCY",
+        "samples": "Live night surf, plus evening frames from the same stream at 2026-12-18 00:08:56 and 00:09:11 UTC."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 7.17
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://webcamsdemexico.com/webcam/ixtapa-playa-poniente/",
+          "coordinate_source": "https://mapcarta.com/N5335569239",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "Xz7WNFEWdCY",
+      "attribution_url": "https://www.youtube.com/watch?v=Xz7WNFEWdCY",
+      "attribution_text": "Webcams de México / Canal 11"
+    },
+    {
+      "name": "Maho Bay from the hills of St. John",
+      "location": "Maho Bay, St. John",
+      "country": "U.S. Virgin Islands",
+      "category": "coast",
+      "provider": "St. John USVI",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/5ioOZfE7ENs?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "The sun reached the ridge about 34 minutes before sea-level sunset in December. The estimated horizontal view uses the sun’s position on the left of frame. The ridge correction is seasonal.",
+      "timezone": "America/St_Thomas",
+      "tags": [
+        "outdoor",
+        "caribbean",
+        "usvi",
+        "st john",
+        "island",
+        "sailboats",
+        "anchorage",
+        "bay",
+        "ocean",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "u.s. virgin islands",
+        "maho bay",
+        "st. john",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "caribbean",
+        "usvi",
+        "st john",
+        "island",
+        "sailboats",
+        "anchorage",
+        "bay",
+        "ocean",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "u.s. virgin islands",
+        "maho bay",
+        "st. john",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 18.357,
+        "lng": -64.748,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Maho Bay Beach as an approximate anchor for the elevated camera at The Maho Bay House.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "A forested ridge frames sailboats and distant islands. The sun slipped behind the left ridge and the boats shifted across the water between samples. Very dark overnight.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:53:38Z",
+        "source_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+        "samples": "Live at night, plus 2026-12-17 21:11 and 21:27 UTC on the same stream. Times follow player ingestion because the on-screen clock appeared an hour behind local island time."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 6.79
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+          "coordinate_source": "https://mapcarta.com/21937922",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "5ioOZfE7ENs",
+      "attribution_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+      "attribution_text": "St. John USVI",
+      "sunset_view": {
+        "heading": 271,
+        "fov": 78,
+        "early_minutes": 34
+      }
+    },
+    {
+      "name": "Ponta do Sol beach and waterfront",
+      "location": "Ponta do Sol, Madeira",
+      "country": "Portugal",
+      "category": "waterfront",
+      "provider": "Portal Netmadeira",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/BuL1tgahkXM?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=BuL1tgahkXM",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "A village and cove view with a narrow strip of ocean horizon on the left.",
+      "timezone": "Atlantic/Madeira",
+      "tags": [
+        "outdoor",
+        "island",
+        "atlantic",
+        "ocean",
+        "coast",
+        "beach",
+        "waves",
+        "cliffs",
+        "promenade",
+        "village",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "portugal",
+        "ponta do sol",
+        "madeira",
+        "waterfront"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "island",
+        "atlantic",
+        "ocean",
+        "coast",
+        "beach",
+        "waves",
+        "cliffs",
+        "promenade",
+        "village",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "portugal",
+        "ponta do sol",
+        "madeira",
+        "waterfront"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 32.679,
+        "lng": -17.105,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate location of Ponta do Sol municipal beach below the village.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "The surf retreated over dark pebbles and figures moved on a court beside the waterfront. Bright village buildings stand below a steep headland. The night view has some streetlight glare.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:55:49Z",
+        "source_url": "https://www.youtube.com/watch?v=BuL1tgahkXM",
+        "samples": "Live night view, plus 2026-12-17 17:50:09 and 17:50:13 UTC on the same stream."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:55:32Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 8.21
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.netmadeira.com/webcams-madeira/ponta-do-sol",
+          "coordinate_source": "https://bandeiraazul.abaae.pt/plataforma/index.php?id=420&p=beaches&s=beach",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:55:32Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "BuL1tgahkXM",
+      "attribution_url": "https://www.youtube.com/watch?v=BuL1tgahkXM",
+      "attribution_text": "Portal Netmadeira"
+    },
+    {
+      "name": "Rhodes Town seafront at the aquarium gardens",
+      "location": "Rhodes Town, Rhodes, Dodecanese",
+      "country": "Greece",
+      "category": "waterfront",
+      "provider": "DHMOS RODOY",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/5bd5kn_Anz0?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=5bd5kn_Anz0",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Seasonal sunset view. The December sun was about three quarters across the frame at 14:40 UTC and disappeared near 14:50. Direction and usable field are estimates from this track. The summer sun sets farther north.",
+      "timezone": "Europe/Athens",
+      "tags": [
+        "outdoor",
+        "rhodos",
+        "rodos",
+        "aegean",
+        "island",
+        "sea",
+        "beach",
+        "promenade",
+        "park",
+        "walkers",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "rhodes town",
+        "rhodes",
+        "dodecanese",
+        "waterfront"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "rhodos",
+        "rodos",
+        "aegean",
+        "island",
+        "sea",
+        "beach",
+        "promenade",
+        "park",
+        "walkers",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "rhodes town",
+        "rhodes",
+        "dodecanese",
+        "waterfront"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 36.457,
+        "lng": 28.2207,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Northern tip of Rhodes Town by the aquarium gardens. Approximate park location inferred from both municipal views of the same paths.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "People walked through the garden toward the foreground as the sun dropped behind the headland on the right. Good detail in the surf and promenade, with strong glare from the setting sun and streetlights.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:10Z",
+        "source_url": "https://www.youtube.com/watch?v=5bd5kn_Anz0",
+        "samples": "Live municipal camera 2, plus 2026-12-17 at 14:00, 14:40 and 14:50 UTC, including consecutive frames of pedestrians near dusk."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 8.09
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/operators/dhmos-rodoy/",
+          "coordinate_source": "https://mapcarta.com/W156945097",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "5bd5kn_Anz0",
+      "attribution_url": "https://www.youtube.com/watch?v=5bd5kn_Anz0",
+      "attribution_text": "DHMOS RODOY",
+      "sunset_view": {
+        "heading": 213,
+        "fov": 84,
+        "early_minutes": 4
+      }
+    },
+    {
+      "name": "Taling Ngam palms at the Purple Frog",
+      "location": "Taling Ngam, Koh Samui, Surat Thani",
+      "country": "Thailand",
+      "category": "beach",
+      "provider": "Island Eyes",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/OjMfFTmRAls?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=OjMfFTmRAls",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "The publisher identifies this as Sunset Beach. The broad westward view is estimated from the coast and visible horizon. No sunset was sampled here.",
+      "timezone": "Asia/Bangkok",
+      "tags": [
+        "outdoor",
+        "thailand",
+        "ko samui",
+        "samui",
+        "gulf of thailand",
+        "island",
+        "sea",
+        "palm trees",
+        "palms",
+        "waves",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "taling ngam",
+        "koh samui",
+        "surat thani",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "thailand",
+        "ko samui",
+        "samui",
+        "gulf of thailand",
+        "island",
+        "sea",
+        "palm trees",
+        "palms",
+        "waves",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "taling ngam",
+        "koh samui",
+        "surat thani",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 9.455,
+        "lng": 99.9351,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate Purple Frog beachfront café location on the west coast of Koh Samui.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Palm trunks frame a wide sea horizon and distant islets. Ripples rolled onto the sand and the foam line changed between live frames.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:53:38Z",
+        "source_url": "https://www.youtube.com/watch?v=OjMfFTmRAls",
+        "samples": "Morning live playback, approximately 08:53 local time. The sea, palm trees and beach were in view."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 6.76
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/webcam/beach-palms-at-the-purple-frog",
+          "coordinate_source": "https://www.myguidekohsamui.com/nightlife/purple-frog",
+          "orientation_source": "https://www.theheadlandsamui.com/blog-Taling-Ngam-Beach-Koh-Samui.php",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "OjMfFTmRAls",
+      "attribution_url": "https://www.youtube.com/watch?v=OjMfFTmRAls",
+      "attribution_text": "Island Eyes",
+      "sunset_view": {
+        "heading": 270,
+        "fov": 76,
+        "early_minutes": 0
+      }
+    },
+    {
+      "name": "Thassos harbor and ferries from Hotel Angelica",
+      "location": "Limenas, Thassos",
+      "country": "Greece",
+      "category": "harbor",
+      "provider": "Hotel Angelica Thassos",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/Zksbxgm6VHA?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=Zksbxgm6VHA",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Moving camera with several harbor views. Best in daylight.",
+      "timezone": "Europe/Athens",
+      "tags": [
+        "outdoor",
+        "thasos",
+        "limenas thasou",
+        "aegean",
+        "island",
+        "sea",
+        "harbour",
+        "old port",
+        "ferries",
+        "boats",
+        "waterfront",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "limenas",
+        "thassos",
+        "harbor"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "thasos",
+        "limenas thasou",
+        "aegean",
+        "island",
+        "sea",
+        "harbour",
+        "old port",
+        "ferries",
+        "boats",
+        "waterfront",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "limenas",
+        "thassos",
+        "harbor"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 40.7806,
+        "lng": 24.7108,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate waterfront location of Hotel Angelica in Limenas.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Reflections moved below sunlit buildings as a car traveled along the quay. The camera also pans across the ferry docks and mountains. Bright foreground lights dominate at night.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:10Z",
+        "source_url": "https://www.youtube.com/watch?v=Zksbxgm6VHA",
+        "samples": "Live overnight view, plus 2026-12-17 14:00, 14:40 and 14:50 UTC. The quay traffic was visible in successive 14:00 frames."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 8.11
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/operators/hotel-angelica-thassos/",
+          "coordinate_source": "https://www.travelmyth.co.uk/Limenas-Thasou/Hotels/Angelica-Hotel_tmid196187",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "Zksbxgm6VHA",
+      "attribution_url": "https://www.youtube.com/watch?v=Zksbxgm6VHA",
+      "attribution_text": "Hotel Angelica Thassos"
+    },
+    {
+      "name": "Kallithea coast from Rodos Palladium",
+      "location": "Faliraki, Rhodes, Dodecanese",
+      "country": "Greece",
+      "category": "beach",
+      "provider": "Rodos Palladium Leisure & Wellness",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/kpyEOpLmXUk?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=kpyEOpLmXUk",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Best in daylight. This is the resort beach, separate from the municipal park in Rhodes Town.",
+      "timezone": "Europe/Athens",
+      "tags": [
+        "outdoor",
+        "rodos",
+        "rhodos",
+        "kallithea",
+        "island",
+        "mediterranean",
+        "coast",
+        "sea",
+        "waves",
+        "palm trees",
+        "resort",
+        "quality-3",
+        "score-3",
+        "greece",
+        "faliraki",
+        "rhodes",
+        "dodecanese",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "rodos",
+        "rhodos",
+        "kallithea",
+        "island",
+        "mediterranean",
+        "coast",
+        "sea",
+        "waves",
+        "palm trees",
+        "resort",
+        "quality-3",
+        "score-3",
+        "greece",
+        "faliraki",
+        "rhodes",
+        "dodecanese",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 36.3687,
+        "lng": 28.2208,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate beachfront hotel location north of Faliraki.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 3,
+      "quality_reason": "A thin surf line shifted between shots of clear blue water and sand while the camera panned across the beachfront. The live overnight view was almost black.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:48Z",
+        "source_url": "https://www.youtube.com/watch?v=kpyEOpLmXUk",
+        "samples": "Live nighttime and 2026-12-17 daytime stream samples with the camera clock at 14:43:33 and 14:43:48 local."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 7.11
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/operators/rodos-palladium-leisure-wellness/",
+          "coordinate_source": "https://mapcarta.com/W169150060",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "kpyEOpLmXUk",
+      "attribution_url": "https://www.youtube.com/watch?v=kpyEOpLmXUk",
+      "attribution_text": "Rodos Palladium Leisure & Wellness"
     }
   ],
   "rejects": [

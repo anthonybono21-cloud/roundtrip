@@ -86322,22 +86322,111 @@
       "country": "Various"
     },
     {
-      "name": "EarthCam New Orleans Street View",
-      "reject_reason": "Bourbon Street nightlife-district cam, excluded by the no-nightlife rule.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
+      "name": "New Orleans public street intersection",
       "location": "New Orleans, Louisiana",
-      "country": "United States",
-      "video_id": "QhFYcPBmkcI"
+      "category": "street",
+      "provider": "EarthCam",
+      "timezone": "America/Chicago",
+      "video_id": "QhFYcPBmkcI",
+      "kind": "youtube",
+      "reject_reason": "Bourbon Street nightlife-district cam, excluded by Anthony's no-nightlife rule (2026-09-17). It was shipped anyway by the 2026-09-18 import and later died; the TVs found it dead on 2026-11-16. DO NOT RE-PIN: the rule, not the dead stream, is why it is here.",
+      "rejected_at": "2026-09-17",
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "pose": {
+        "lat": 29.9584,
+        "lng": -90.0654,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "low — approximate site position, not verified camera mount",
+        "position_kind": "approximate-site"
+      },
+      "tags": [
+        "new orleans",
+        "louisiana",
+        "united states",
+        "usa",
+        "north america",
+        "outdoor",
+        "street",
+        "people",
+        "cars",
+        "traffic",
+        "walking",
+        "businesses",
+        "la",
+        "new orleans public street intersection",
+        "quality-5",
+        "score-5"
+      ],
+      "also_rejected_at": [
+        "2026-11-16"
+      ],
+      "merged_from": [
+        "EarthCam New Orleans Street View",
+        "New Orleans public street intersection"
+      ]
     },
     {
-      "name": "EarthCam New Orleans Balcony View",
-      "reject_reason": "Bourbon Street bar balcony cam, excluded by the no-nightlife rule.",
-      "rejected_at": "2026-09-17",
+      "name": "Bourbon Street at St. Peter from a balcony",
+      "location": "French Quarter, New Orleans, Louisiana, USA",
+      "category": "street",
+      "provider": "EarthCam",
+      "timezone": "America/Chicago",
+      "video_id": "6lFBKxt8kIo",
       "kind": "youtube",
-      "location": "New Orleans, Louisiana",
-      "country": "United States",
-      "video_id": "6lFBKxt8kIo"
+      "reject_reason": "Bourbon Street bar balcony cam, excluded by Anthony's no-nightlife rule (2026-09-17). Shipped anyway by the 2026-09-18 import and later died; the TVs found it dead on 2026-11-16. DO NOT RE-PIN: the rule, not the dead stream, is why it is here.",
+      "rejected_at": "2026-09-17",
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "pose": {
+        "lat": 29.9586,
+        "lng": -90.0658,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Maison Bourbon (641 Bourbon St) sign visible at right edge; Nominatim geocode",
+        "position_kind": "approximate-site"
+      },
+      "tags": [
+        "french quarter",
+        "new orleans",
+        "louisiana",
+        "usa",
+        "united states",
+        "us",
+        "america",
+        "united states of america",
+        "north america",
+        "street",
+        "city",
+        "urban",
+        "people",
+        "bourbon street",
+        "nola",
+        "outdoor",
+        "balconies",
+        "pedestrians",
+        "tourists",
+        "nightlife",
+        "vacation",
+        "quality-4",
+        "score-4",
+        "busy",
+        "night lights"
+      ],
+      "also_rejected_at": [
+        "2026-11-16"
+      ],
+      "merged_from": [
+        "EarthCam New Orleans Balcony View",
+        "Bourbon Street at St. Peter from a balcony"
+      ]
     },
     {
       "name": "Key West and Fort Lauderdale bar cams (Irish Kevin's, Elbo Room)",
@@ -86350,12 +86439,17 @@
     },
     {
       "name": "24/7 Kilauea Volcano Livestream (Cam A)",
-      "reject_reason": "Live but embedding is disabled: the embed page returns the bare title 'YouTube' with noindex.",
+      "reject_reason": "afarTV's Kilauea cams are restreams of the USGS feed, and this one has embedding disabled (the embed page returns the bare title 'YouTube' with noindex). The official USGS camera was used instead. DO NOT RE-PIN: a restream of someone else's feed is excluded on sight.",
       "rejected_at": "2026-09-17",
       "kind": "youtube",
       "location": "Hawaii Volcanoes National Park, Hawaii",
       "country": "United States",
-      "video_id": "iws3rh5vLAQ"
+      "video_id": "iws3rh5vLAQ",
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "merged_from": [
+        "24/7 Kilauea Volcano Livestream (Cam A)",
+        "afarTV Kilauea cams A, B and C"
+      ]
     },
     {
       "name": "South Shore Surf Cam, Waikiki Aquarium",
@@ -86367,13 +86461,41 @@
       "video_id": "WIUg8wzhq1g"
     },
     {
-      "name": "Bryant Park Webcam",
-      "reject_reason": "Park-hours risk against the 24/7 rule, and New York is already covered twice.",
-      "rejected_at": "2026-09-17",
+      "name": "Bryant Park Lawn",
+      "location": "New York City, NY",
+      "category": "park",
+      "provider": "Bryant Park Corporation (their own YouTube channel)",
+      "timezone": "America/New_York",
+      "video_id": "QIIVxUJzJQw",
       "kind": "youtube",
-      "location": "New York City, New York",
-      "country": "United States",
-      "video_id": "QIIVxUJzJQw"
+      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. An earlier record (2026-09-17) had also held it out over park-hours risk against the 24/7 rule, but a live_window expresses park hours now, so that objection is spent and this is an ordinary re-pin. The Winter Village rink (huYIgYbYQgM) currently sits on the lawn this camera watched, so the lawn view should return under a new id once the rink comes down in March 2027.",
+      "rejected_at": "2026-09-17",
+      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
+      "pose": {
+        "lat": 40.7536,
+        "lng": -73.9832,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "approximate site coordinates; exact camera mount unverified",
+        "position_kind": "approximate-site",
+        "orientation_status": "unknown"
+      },
+      "tags": [
+        "park",
+        "city",
+        "people"
+      ],
+      "also_rejected_at": [
+        "2026-11-16"
+      ],
+      "merged_from": [
+        "Bryant Park Webcam",
+        "Bryant Park Lawn"
+      ]
     },
     {
       "name": "Jackson Hole Town Square",
@@ -86394,13 +86516,64 @@
       "video_id": "DxZziUUr6CY"
     },
     {
-      "name": "Sunny Isles Beach (World Live Cams)",
-      "reject_reason": "Aggregator channel restreaming a third-party cam; the official City of Hollywood beach cam was used instead.",
-      "rejected_at": "2026-09-17",
+      "name": "Sunny Isles shoreline and condo towers",
+      "location": "Sunny Isles Beach, Florida, United States",
+      "category": "beach",
+      "provider": "World Live Cams",
+      "timezone": "America/New_York",
+      "video_id": "bi7B4EmyHHs",
       "kind": "youtube",
-      "location": "Sunny Isles Beach, Florida",
-      "country": "United States",
-      "video_id": "bi7B4EmyHHs"
+      "reject_reason": "World Live Cams is an aggregator restreaming a third-party camera (2026-09-17); the official City of Hollywood beach cam was used instead. Shipped anyway by the 2026-09-18 import, and the broadcast then ended (endDate 2026-11-16T17:02:58+00:00). DO NOT RE-PIN: the aggregator, not the ended broadcast, is why it is here.",
+      "rejected_at": "2026-09-17",
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "pose": {
+        "lat": 25.94269,
+        "lng": -80.12185,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Town point for Sunny Isles Beach (Nominatim); the stream names the town but the operator does not publish the exact camera spot",
+        "position_kind": "approximate-site"
+      },
+      "tags": [
+        "sunny isles beach",
+        "florida",
+        "united states",
+        "us",
+        "usa",
+        "america",
+        "united states of america",
+        "north america",
+        "beach",
+        "coast",
+        "sea",
+        "ocean",
+        "sand",
+        "shore",
+        "sunny isles",
+        "miami",
+        "atlantic",
+        "outdoor",
+        "surf",
+        "waves",
+        "swimmers",
+        "people",
+        "condo towers",
+        "skyline",
+        "vacation",
+        "quality-4",
+        "score-4"
+      ],
+      "also_rejected_at": [
+        "2026-11-23"
+      ],
+      "merged_from": [
+        "Sunny Isles Beach (World Live Cams)",
+        "Sunny Isles shoreline and condo towers"
+      ]
     },
     {
       "name": "Surfline TV, FOX 5 NYC, Cam Nomad, SkylineWebcams, FOX 10 Phoenix, SurveillanceMap",
@@ -86438,22 +86611,78 @@
       "country": "Antarctica"
     },
     {
-      "name": "Kabukicho street cams, Tokyo (three channels)",
-      "reject_reason": "Verified live, but Kabukicho is Tokyo's red-light and entertainment district, so excluded by the no-nightlife rule. Replaced with the Shiodome to Tokyo Tower skyline.",
-      "rejected_at": "2026-09-17",
+      "name": "Kabukicho Ichibangai at night, Shinjuku",
+      "location": "Kabukicho, Shinjuku, Tokyo, Japan",
+      "category": "street",
+      "provider": "歌舞伎町 ライブ ちゃんねる『 Kabukicho Live Channel 』",
+      "timezone": "Asia/Tokyo",
+      "video_id": "DjdUEyjx8GM",
       "kind": "youtube",
-      "location": "Kabukicho, Shinjuku, Tokyo",
-      "country": "Japan",
-      "video_id": "DjdUEyjx8GM"
+      "reject_reason": "Verified live and embeddable, but Kabukicho is Tokyo's red-light and entertainment district, so it is excluded by Anthony's no-nightlife rule (2026-09-17). Re-added by accident on 2026-09-18 and caught on 2026-11-16. DO NOT RE-PIN without his word.",
+      "rejected_at": "2026-09-17",
+      "pose": {
+        "lat": 35.6945,
+        "lng": 139.7012,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Channel says Kabukicho Ichibangai; the red Ichibangai arch is visible down the street; map check",
+        "position_kind": "approximate-site"
+      },
+      "tags": [
+        "kabukicho",
+        "shinjuku",
+        "tokyo",
+        "kanto",
+        "japan",
+        "jp",
+        "jpn",
+        "asia",
+        "east asia",
+        "street",
+        "city",
+        "urban",
+        "people",
+        "ichibangai",
+        "outdoor",
+        "neon",
+        "nightlife",
+        "restaurants",
+        "pedestrians",
+        "night",
+        "quality-4",
+        "score-4",
+        "busy",
+        "night lights"
+      ],
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "also_rejected_at": [
+        "2026-11-16"
+      ],
+      "merged_from": [
+        "Kabukicho street cams, Tokyo (three channels)",
+        "Kabukicho Ichibangai at night, Shinjuku"
+      ]
     },
     {
       "name": "Koh Samui and Patong bar cams (Hush Bar, Henry Africa's, Soi Green Mango, Landmark Bar, Nida Massage, El Gaucho)",
-      "reject_reason": "Bar and nightlife street cams, excluded by the no-nightlife rule.",
+      "reject_reason": "Chaweng's main nightlife lane at Hush Bar, and its own notes said so: quiet by day, packed at night. Excluded by Anthony's no-bar, no-nightlife rule (2026-09-17, again 2026-10-12). DO NOT RE-PIN.",
       "rejected_at": "2026-09-17",
       "kind": "youtube",
       "location": "Koh Samui and Phuket",
       "country": "Thailand",
-      "video_id": "DwKCna1mumk"
+      "video_id": "DwKCna1mumk",
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "also_rejected_at": [
+        "2026-10-12"
+      ],
+      "merged_from": [
+        "Koh Samui and Patong bar cams (Hush Bar, Henry Africa's, Soi Green Mango, Landmark Bar, Nida Massage, El Gaucho)",
+        "Soi Green Mango bar lane at Hush Bar, Chaweng"
+      ]
     },
     {
       "name": "Shibuya Scramble Crossing (FNN and ANN)",
@@ -86617,13 +86846,55 @@
       "country": "Various"
     },
     {
-      "name": "EarthCam Dublin",
-      "reject_reason": "Camera sits on top of the Temple Bar pub, so it falls under the no-nightlife rule. Replaced with the Dublin Port cam.",
-      "rejected_at": "2026-09-17",
+      "name": "Temple Bar, Dublin",
+      "location": "Dublin, County Dublin, Ireland",
+      "category": "city",
+      "provider": "EarthCam",
+      "timezone": "Europe/Dublin",
+      "video_id": "3nyPER2kzqk",
       "kind": "youtube",
-      "location": "Temple Bar, Dublin",
-      "country": "Ireland",
-      "video_id": "3nyPER2kzqk"
+      "reject_reason": "EarthCam's Dublin camera sits on top of the Temple Bar pub, so it falls under Anthony's no-bar, no-pub, no-nightlife rule (2026-09-17). The only YouTube route to the Temple Bar stage is this same rotating EarthCam feed, so the live-music exception cannot be met either. Re-added by accident on 2026-09-18 and caught on 2026-11-16. DO NOT RE-PIN.",
+      "rejected_at": "2026-09-17",
+      "pose": {
+        "lat": 53.3455,
+        "lng": -6.2638,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "medium",
+        "position_kind": "approximate-site"
+      },
+      "tags": [
+        "dublin",
+        "county dublin",
+        "ireland",
+        "ie",
+        "city",
+        "pub",
+        "bar",
+        "nightlife",
+        "pedestrians",
+        "crowd",
+        "street",
+        "businesses",
+        "historic",
+        "outdoor",
+        "quality-5",
+        "score-5"
+      ],
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "also_rejected_at": [
+        "2026-09-18",
+        "2026-11-16"
+      ],
+      "merged_from": [
+        "EarthCam Dublin",
+        "Temple Bar Pub stage, Dublin",
+        "Temple Bar, Dublin"
+      ]
     },
     {
       "name": "The Brian Boru Pub, Glasnevin",
@@ -86902,15 +87173,6 @@
       "video_id": "3ePX31k_M6Q"
     },
     {
-      "name": "afarTV Kilauea cams A, B and C",
-      "reject_reason": "Restreams of the USGS feed, and the popular one has embedding disabled. The official USGS camera was used instead.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Kilauea, Hawaii",
-      "country": "United States",
-      "video_id": "iws3rh5vLAQ"
-    },
-    {
       "name": "Zoo and aquarium penguin and otter cams (Moody Gardens, St Louis, Monterey, Seattle, Vancouver)",
       "reject_reason": "Indoor exhibits with no horizon, and their lighting follows facility hours rather than the sun.",
       "rejected_at": "2026-09-17",
@@ -86983,12 +87245,20 @@
     },
     {
       "name": "Hog's Breath mini bar cam and outside cam",
-      "reject_reason": "The same channel's other two cameras point at the bar rail and the street rather than the stage, so they carry no live music and do not qualify under the audio exception.",
+      "reject_reason": "The bar rail at the Hog's Breath Saloon, not its stage, and the same channel's other two cameras point at the rail and the street. Anthony's rule keeps bar cams out and the one exception needs a camera pointed AT a stage carrying real live music (2026-09-17, again 2026-10-05). DO NOT RE-PIN.",
       "rejected_at": "2026-09-17",
       "kind": "youtube",
       "video_id": "S605ycm0Vlk",
       "location": "Key West, Florida",
-      "country": "United States"
+      "country": "United States",
+      "how_to_repin": "Do not re-pin. A content rule keeps this camera out, whatever its liveness.",
+      "also_rejected_at": [
+        "2026-10-05"
+      ],
+      "merged_from": [
+        "Hog's Breath mini bar cam and outside cam",
+        "Hog's Breath Saloon bar room"
+      ]
     },
     {
       "name": "Live Cameras Around the World (Boston and Maine Live)",
@@ -87047,55 +87317,6 @@
       "kind": "youtube"
     },
     {
-      "name": "Temple Bar Pub stage, Dublin",
-      "video_id": "3nyPER2kzqk",
-      "reject_reason": "The only YouTube route to the Temple Bar stage is EarthCam's 'EarthCam Live: Dublin' feed, which is a rotating multi-cam aggregator - excluded by rule 5. The pub's own stage view is an EarthCam embed on thetemplebarpub.com, not a standalone YouTube live stream. Already in the skip list too.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
-      "name": "Live Cameras Around the World (Boston and Maine Live)",
-      "video_id": "AiNCbGzabVo",
-      "reject_reason": "Rotating multi-cam aggregator with a chill-music bed over other people's feeds.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
-      "name": "RIO Boat 24/7 (SlowTV)",
-      "video_id": "VnsRQvfv_g4",
-      "reject_reason": "SlowTV re-stream channel; full quality is gated behind channel membership.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
-      "name": "Kensington Cam3, Philadelphia (Rescue Rescue)",
-      "video_id": "rbbYXhP2glA",
-      "reject_reason": "Channel's stated purpose is broadcasting street-level human tragedy; not a transport cam and wrong for the app.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
-      "name": "The Next Railroad Crossing (Rail Moments)",
-      "video_id": "daphM0VINdE",
-      "reject_reason": "Mobile trackside camera that relocates; no fixed dive point, so it cannot be pinned on the globe.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
-      "name": "Hafen-Livestream Hamburg / Kieler Foerde (wettercom LIVE)",
-      "video_id": "mIpgUIeFJbk",
-      "reject_reason": "Rotating multi-location weather-channel montage rather than one fixed harbour camera.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
-      "name": "Bosphorus / Istanbul ship traffic",
-      "video_id": "",
-      "reject_reason": "YouTube live filter returned zero results for Bosphorus and Istanbul ship-traffic queries; no embeddable live stream found.",
-      "rejected_at": "2026-09-18",
-      "kind": "youtube"
-    },
-    {
       "name": "Elbo Room main bar",
       "video_id": "wVNt3l657X0",
       "location": "Fort Lauderdale Beach, Florida, USA",
@@ -87105,29 +87326,11 @@
       "was_in_list": "added 2026-09-18 by the camera-expansion pass; pulled on review against the content rule"
     },
     {
-      "name": "Hog's Breath Saloon bar room",
-      "video_id": "S605ycm0Vlk",
-      "location": "Front Street, Key West, Florida, USA",
-      "kind": "youtube",
-      "reject_reason": "The bar rail at the Hog's Breath, not its stage. Anthony's rule keeps bar cams out; the one exception is a stage whose feed carries real live music, gated to published set times. This camera has audio \"unknown\", no set times, and its own notes say it looks over the bar room. This exact video id was already rejected on 2026-09-17 for the same reason. The venue's stage cam (_eE4GBEjjs4) is in the list and is the one that qualifies.",
-      "rejected_at": "2026-10-05",
-      "was_in_list": "added 2026-09-18 by the camera-expansion pass; pulled on review against the content rule"
-    },
-    {
       "name": "Henry Africa's Bar, Soi Green Mango, Chaweng",
       "video_id": "Ajo0iFkX3EY",
       "location": "Chaweng, Koh Samui, Surat Thani, Thailand",
       "kind": "youtube",
       "reject_reason": "A named bar on Soi Green Mango, Chaweng's nightlife lane, category bar, with no live-music audio tag and no set times. The earlier reject entry for that lane names Henry Africa's explicitly, so this is the same camera family coming back under its own id.",
-      "rejected_at": "2026-10-12",
-      "was_in_list": "pulled on review against the content rule; see audit.py"
-    },
-    {
-      "name": "Soi Green Mango bar lane at Hush Bar, Chaweng",
-      "video_id": "DwKCna1mumk",
-      "location": "Chaweng, Koh Samui, Surat Thani, Thailand",
-      "kind": "youtube",
-      "reject_reason": "Chaweng's main nightlife lane, and its own notes said so: \"Quiet by day, packed at night.\" That is the scene Anthony's no-nightlife rule exists to keep out, alongside Bangla Road and Soi Cowboy. This exact video id was already in rejects under \"Koh Samui and Patong bar cams\" before being re-added under a new name.",
       "rejected_at": "2026-10-12",
       "was_in_list": "pulled on review against the content rule; see audit.py"
     },
@@ -88580,99 +88783,6 @@
       ]
     },
     {
-      "name": "Bourbon Street at St. Peter from a balcony",
-      "location": "French Quarter, New Orleans, Louisiana, USA",
-      "category": "street",
-      "provider": "EarthCam",
-      "timezone": "America/Chicago",
-      "video_id": "6lFBKxt8kIo",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-09-23. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 29.9586,
-        "lng": -90.0658,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Maison Bourbon (641 Bourbon St) sign visible at right edge; Nominatim geocode",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "french quarter",
-        "new orleans",
-        "louisiana",
-        "usa",
-        "united states",
-        "us",
-        "america",
-        "united states of america",
-        "north america",
-        "street",
-        "city",
-        "urban",
-        "people",
-        "bourbon street",
-        "nola",
-        "outdoor",
-        "balconies",
-        "pedestrians",
-        "tourists",
-        "nightlife",
-        "vacation",
-        "quality-4",
-        "score-4",
-        "busy",
-        "night lights"
-      ]
-    },
-    {
-      "name": "New Orleans public street intersection",
-      "location": "New Orleans, Louisiana",
-      "category": "street",
-      "provider": "EarthCam",
-      "timezone": "America/Chicago",
-      "video_id": "QhFYcPBmkcI",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-09-23. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 29.9584,
-        "lng": -90.0654,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "low — approximate site position, not verified camera mount",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "new orleans",
-        "louisiana",
-        "united states",
-        "usa",
-        "north america",
-        "outdoor",
-        "street",
-        "people",
-        "cars",
-        "traffic",
-        "walking",
-        "businesses",
-        "la",
-        "new orleans public street intersection",
-        "quality-5",
-        "score-5"
-      ]
-    },
-    {
       "name": "Illinois Main Quad",
       "location": "Urbana-Champaign, Illinois",
       "category": "campus",
@@ -89654,36 +89764,6 @@
         "boardwalk",
         "people",
         "beach"
-      ]
-    },
-    {
-      "name": "Bryant Park Lawn",
-      "location": "New York City, NY",
-      "category": "park",
-      "provider": "Bryant Park Corporation (their own YouTube channel)",
-      "timezone": "America/New_York",
-      "video_id": "QIIVxUJzJQw",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-10-28. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 40.7536,
-        "lng": -73.9832,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "approximate site coordinates; exact camera mount unverified",
-        "position_kind": "approximate-site",
-        "orientation_status": "unknown"
-      },
-      "tags": [
-        "park",
-        "city",
-        "people"
       ]
     },
     {
@@ -91549,96 +91629,6 @@
       ]
     },
     {
-      "name": "Temple Bar, Dublin",
-      "location": "Dublin, County Dublin, Ireland",
-      "category": "city",
-      "provider": "EarthCam",
-      "timezone": "Europe/Dublin",
-      "video_id": "3nyPER2kzqk",
-      "kind": "youtube",
-      "reject_reason": "Re-added by accident. This camera was rejected on 2026-09-17 under Anthony's no-bar, no-pub, no-nightlife rule - it sits on top of the Temple Bar pub - and then came back in the bulk import of 2026-09-18 that did not check the rejects. Pulled again 2026-11-16 for the same reason the first pass gave.",
-      "rejected_at": "2026-11-16",
-      "pose": {
-        "lat": 53.3455,
-        "lng": -6.2638,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "medium",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "dublin",
-        "county dublin",
-        "ireland",
-        "ie",
-        "city",
-        "pub",
-        "bar",
-        "nightlife",
-        "pedestrians",
-        "crowd",
-        "street",
-        "businesses",
-        "historic",
-        "outdoor",
-        "quality-5",
-        "score-5"
-      ]
-    },
-    {
-      "name": "Kabukicho Ichibangai at night, Shinjuku",
-      "location": "Kabukicho, Shinjuku, Tokyo, Japan",
-      "category": "street",
-      "provider": "歌舞伎町 ライブ ちゃんねる『 Kabukicho Live Channel 』",
-      "timezone": "Asia/Tokyo",
-      "video_id": "DjdUEyjx8GM",
-      "kind": "youtube",
-      "reject_reason": "Re-added by accident. This camera was rejected on 2026-09-17 under Anthony's no-nightlife rule - Kabukicho is Tokyo's red-light and entertainment district - and then came back in the bulk import of 2026-09-18 that did not check the rejects. Pulled again 2026-11-16 for the same reason the first pass gave.",
-      "rejected_at": "2026-11-16",
-      "pose": {
-        "lat": 35.6945,
-        "lng": 139.7012,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Channel says Kabukicho Ichibangai; the red Ichibangai arch is visible down the street; map check",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "kabukicho",
-        "shinjuku",
-        "tokyo",
-        "kanto",
-        "japan",
-        "jp",
-        "jpn",
-        "asia",
-        "east asia",
-        "street",
-        "city",
-        "urban",
-        "people",
-        "ichibangai",
-        "outdoor",
-        "neon",
-        "nightlife",
-        "restaurants",
-        "pedestrians",
-        "night",
-        "quality-4",
-        "score-4",
-        "busy",
-        "night lights"
-      ]
-    },
-    {
       "name": "Chaweng Beach Road at Bondi Aussie Bar",
       "location": "Chaweng, Koh Samui, Surat Thani, Thailand",
       "category": "street",
@@ -92074,59 +92064,6 @@
         "cars",
         "quality-3",
         "score-3"
-      ]
-    },
-    {
-      "name": "Sunny Isles shoreline and condo towers",
-      "location": "Sunny Isles Beach, Florida, United States",
-      "category": "beach",
-      "provider": "World Live Cams",
-      "timezone": "America/New_York",
-      "video_id": "bi7B4EmyHHs",
-      "kind": "youtube",
-      "reject_reason": "The broadcast has ended (endDate 2026-11-16T17:02:58+00:00 (in the past)). A YouTube live broadcast that ends never resumes under the same id, so this id is finished even though the camera probably is not. Found by the TVs themselves and confirmed against YouTube on 2026-11-23. The record keeps its name, dive point and tags, so it can be re-pinned if the operator comes back on a new id.",
-      "rejected_at": "2026-11-23",
-      "how_to_repin": "Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for what it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose. Embed-check the candidate too.",
-      "pose": {
-        "lat": 25.94269,
-        "lng": -80.12185,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Town point for Sunny Isles Beach (Nominatim); the stream names the town but the operator does not publish the exact camera spot",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "sunny isles beach",
-        "florida",
-        "united states",
-        "us",
-        "usa",
-        "america",
-        "united states of america",
-        "north america",
-        "beach",
-        "coast",
-        "sea",
-        "ocean",
-        "sand",
-        "shore",
-        "sunny isles",
-        "miami",
-        "atlantic",
-        "outdoor",
-        "surf",
-        "waves",
-        "swimmers",
-        "people",
-        "condo towers",
-        "skyline",
-        "vacation",
-        "quality-4",
-        "score-4"
       ]
     },
     {

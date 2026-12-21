@@ -606,12 +606,12 @@
         "wildlife"
       ],
       "check": {
-        "verdict": "live",
-        "checked": "2026-09-17",
-        "reason": "live now, streaming since 2026-06-22",
+        "verdict": "off-air",
+        "checked": "2026-12-21",
+        "reason": "endDate 2026-12-02, embed page says the live stream recording is currently unavailable. Out of season and the cam is solar powered, so this is the expected winter state, not a dead camera.",
         "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
-        "embed": "ok",
-        "embed_reason": "embed page returns the video title, plays without login"
+        "embed": "off-air",
+        "embed_reason": "embed page carries the bare YouTube title"
       },
       "live_window": {
         "tz": "America/Anchorage",
@@ -11500,7 +11500,7 @@
       "url": "https://www.youtube.com/embed/HHp4rjhJsWI?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=HHp4rjhJsWI",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Penguin colony, Moody Gardens in Galveston, Texas. Animals in a named habitat; presence and activity vary.",
       "scene_set": "camera-expansion-2026-09-18",
       "pose": {
@@ -11522,13 +11522,11 @@
       ],
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T13:56:52.4037896Z",
-        "method": "fresh-youtube-metadata",
-        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
-        "embed": "metadata-ok",
-        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
-        "in_app_playback_verified": false,
-        "research_ref": "research/camera-expansion-plan.json#HHp4rjhJsWI"
+        "checked": "2026-12-21",
+        "reason": "live now, far-future endDate 2036-03-24, author Moody Gardens",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "audio_basis": "Not verified by listening.",
@@ -12286,7 +12284,7 @@
       "url": "https://www.youtube.com/embed/5e4lsEe4Vew?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=5e4lsEe4Vew",
       "requires_login": false,
-      "last_verified": "2026-09-17",
+      "last_verified": "2026-12-21",
       "notes": "Ambassador wolf pack enclosure. Around the clock.",
       "scene_set": "wildlife",
       "in_sets": [
@@ -12294,8 +12292,8 @@
       ],
       "check": {
         "verdict": "live",
-        "checked": "2026-09-17",
-        "reason": "live now, streaming since 2023-01-25",
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2023-01-25, no endDate",
         "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
         "embed": "ok",
         "embed_reason": "embed page returns the video title, plays without login"
@@ -23379,7 +23377,7 @@
       "url": "https://www.youtube.com/embed/bbjwotvAvDM?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=bbjwotvAvDM",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Public operator stream. Current liveness, playback and composition checked from decoded live frames. Coordinates are approximate discovery-source positions; camera mounting point is not verified.",
       "timezone": "America/Toronto",
       "tags": [
@@ -23465,14 +23463,16 @@
       },
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T15:11:16.944594+00:00",
-        "method": "YouTube current player metadata via web_embedded/mweb and ffmpeg decode of live HLS manifest, not HTTP status alone",
-        "embed": "verified",
-        "embed_reason": "Positive source playback evidence; see validation."
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-06-14, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
-      "audio": "unknown",
+      "audio": "music",
       "ads": "unknown",
-      "video_id": "bbjwotvAvDM"
+      "video_id": "bbjwotvAvDM",
+      "audio_basis": "the title and description say Lofi and Soft Jazz BGM 24/7, with the bed credited to Uppbeat; the picture is the operator's own Sony 4K camera, so the stream is dealt with its sound off rather than dropped"
     },
     {
       "name": "Welland Canal at Port Colborne",
@@ -23707,7 +23707,7 @@
       "url": "https://www.youtube.com/embed/WPMgP2C3_co?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=WPMgP2C3_co",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Public operator stream. Current liveness, playback and composition checked from decoded live frames. Coordinates are approximate discovery-source positions; camera mounting point is not verified.",
       "timezone": "America/Toronto",
       "tags": [
@@ -23793,10 +23793,11 @@
       },
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T15:14:23.188250+00:00",
-        "method": "YouTube current player metadata via web_embedded/mweb and ffmpeg decode of live HLS manifest, not HTTP status alone",
-        "embed": "verified",
-        "embed_reason": "Positive source playback evidence; see validation."
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2021-02-11, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "ads": "unknown",
@@ -40237,7 +40238,7 @@
       "url": "https://www.youtube.com/embed/h8glPXsnezU?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=h8glPXsnezU",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "",
       "timezone": "Europe/London",
       "tags": [
@@ -40332,10 +40333,11 @@
       },
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18",
-        "method": "Actual public YouTube embed playback inspected visually in Chrome; decoded video state read from player DOM.",
-        "embed": "verified",
-        "embed_reason": "Positive source playback evidence; see validation."
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-04-13, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "ads": "unknown",
@@ -40739,7 +40741,7 @@
       "url": "https://www.youtube.com/embed/zMCea32gpmg?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=zMCea32gpmg",
       "requires_login": false,
-      "last_verified": "2026-09-17",
+      "last_verified": "2026-12-21",
       "notes": "4K view straight down onto the Beatles zebra crossing outside Abbey Road Studios, with tourists constantly stopping traffic to recreate the album cover. Street level, so the dive lands close rather than opening on a horizon.",
       "lat": 51.532,
       "lng": -0.1777,
@@ -40782,7 +40784,15 @@
         "busy",
         "always-on"
       ],
-      "ads": "yes"
+      "ads": "yes",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-08-17, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      }
     },
     {
       "name": "Gandia beach from the water's edge",
@@ -47711,7 +47721,7 @@
       "url": "https://www.youtube.com/embed/F0GOOP82094?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=F0GOOP82094",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Jutland Forest Stream in North Jutland, Denmark. Animals in a named habitat; presence and activity vary.",
       "scene_set": "camera-expansion-2026-09-18",
       "pose": {
@@ -47733,13 +47743,11 @@
       ],
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T13:56:50.2507699Z",
-        "method": "fresh-youtube-metadata",
-        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
-        "embed": "metadata-ok",
-        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
-        "in_app_playback_verified": false,
-        "research_ref": "research/camera-expansion-plan.json#F0GOOP82094"
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2023-05-26, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "audio_basis": "Not verified by listening.",
@@ -48763,7 +48771,7 @@
       "url": "https://www.youtube.com/embed/mt7uE-n0YPI?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=mt7uE-n0YPI",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Public operator-published webcam. Current camera mount and view alignment need verification. Live video IDs may change on restart. ",
       "scene_set": "camera-expansion-2026-09-18",
       "pose": {
@@ -48785,16 +48793,14 @@
       ],
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T14:15:40.804834+00:00",
-        "method": "YouTube live page ytInitialPlayerResponse",
-        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
-        "embed": "metadata-ok",
-        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
-        "in_app_playback_verified": false,
-        "research_ref": "research/camera-expansion-plan.json#mt7uE-n0YPI"
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-04-27, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
-      "audio": "unknown",
-      "audio_basis": "Not verified by listening.",
+      "audio": "music",
+      "audio_basis": "the description credits music by I Musici Veneziani over the picture, so the stream is dealt with its sound off",
       "tags": [
         "canal",
         "bridge",
@@ -64278,7 +64284,7 @@
       "url": "https://www.youtube.com/embed/RZFMYVNhd4k?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=RZFMYVNhd4k",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Rated for the actual inspected view; original YouTube player preserves operator attribution. ",
       "timezone": "Africa/Gaborone",
       "tags": [
@@ -64373,10 +64379,11 @@
       },
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T15:17:28.216167+00:00",
-        "method": "YouTube extractor live_status/is_live/playable_in_embed metadata plus real HLS frame decoding and visual inspection",
-        "embed": "verified",
-        "embed_reason": "Positive source playback evidence; see validation."
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2025-07-14, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "ads": "unknown",
@@ -65184,57 +65191,6 @@
       "ads": "unknown",
       "night_hint": "unknown",
       "replay_risk": "No replay noted in prior research; fresh content not visually verified."
-    },
-    {
-      "name": "Santa Claus Village, Arctic Circle",
-      "location": "Rovaniemi, Finland",
-      "country": "Finland",
-      "category": "square",
-      "provider": "City of Rovaniemi",
-      "kind": "youtube",
-      "video_id": "Cp4RRAEgpeU",
-      "url": "https://www.youtube.com/embed/Cp4RRAEgpeU?autoplay=1&mute=1",
-      "watch_url": "https://www.youtube.com/watch?v=Cp4RRAEgpeU",
-      "requires_login": false,
-      "last_verified": "2026-09-18",
-      "notes": "Public operator-published webcam. Current camera mount and view alignment need verification. Live video IDs may change on restart. Seasonal: activity was low in the September 17 frame; busiest expected near Christmas.",
-      "scene_set": "camera-expansion-2026-09-18",
-      "pose": {
-        "lat": 66.5436,
-        "lng": 25.8474,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "approximate site coordinates; exact camera mount unverified",
-        "position_kind": "approximate-site",
-        "orientation_status": "unknown"
-      },
-      "timezone": "Europe/Helsinki",
-      "in_sets": [
-        "camera-expansion-2026-09-18"
-      ],
-      "check": {
-        "verdict": "live",
-        "checked": "2026-09-18T14:15:40.144787+00:00",
-        "method": "YouTube live page ytInitialPlayerResponse",
-        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
-        "embed": "metadata-ok",
-        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
-        "in_app_playback_verified": false,
-        "research_ref": "research/camera-expansion-plan.json#Cp4RRAEgpeU"
-      },
-      "audio": "unknown",
-      "audio_basis": "Not verified by listening.",
-      "tags": [
-        "square",
-        "landmark",
-        "people",
-        "seasonal"
-      ],
-      "ads": "unknown"
     },
     {
       "name": "Unirii Square",
@@ -68212,128 +68168,6 @@
       "ads": "unknown"
     },
     {
-      "name": "Sukhumvit Soi 11 nightlife street, Bangkok",
-      "location": "Khlong Toei Nuea, Watthana, Bangkok, Thailand",
-      "country": "Thailand",
-      "category": "street",
-      "provider": "The Real Samui Webcam (El Gaucho Soi 11)",
-      "kind": "youtube",
-      "url": "https://www.youtube.com/embed/UemFRPrl1hk?autoplay=1&mute=1",
-      "watch_url": "https://www.youtube.com/watch?v=UemFRPrl1hk",
-      "requires_login": false,
-      "last_verified": "2026-09-18",
-      "notes": "Busiest in the evening and late night Bangkok time. Different street from the catalog's Soi 19 camera.",
-      "timezone": "Asia/Bangkok",
-      "tags": [
-        "khlong toei nuea",
-        "watthana",
-        "bangkok",
-        "thailand",
-        "th",
-        "tha",
-        "asia",
-        "southeast asia",
-        "street",
-        "city",
-        "urban",
-        "people",
-        "sukhumvit",
-        "soi 11",
-        "outdoor",
-        "nightlife",
-        "bars",
-        "taxis",
-        "motorbikes",
-        "pedestrians",
-        "night",
-        "busy",
-        "vacation",
-        "quality-5",
-        "score-5",
-        "night lights"
-      ],
-      "curated_tags": [
-        "bangkok",
-        "sukhumvit",
-        "soi 11",
-        "thailand",
-        "asia",
-        "outdoor",
-        "street",
-        "nightlife",
-        "bars",
-        "taxis",
-        "motorbikes",
-        "people",
-        "pedestrians",
-        "night",
-        "busy",
-        "vacation",
-        "quality-5",
-        "score-5",
-        "khlong toei nuea",
-        "watthana"
-      ],
-      "scene_set": "claude-scout-2026-09-18",
-      "in_sets": [
-        "claude-scout-2026-09-18"
-      ],
-      "pose": {
-        "lat": 13.7437,
-        "lng": 100.5557,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Stream title names El Gaucho on Sukhumvit Soi 11; map check of the soi",
-        "position_kind": "approximate-site"
-      },
-      "quality_score": 5,
-      "quality_reason": "Low view over a busy soi at midnight: packed bar terraces, a row of motorbikes, pink-and-green taxis and many pedestrians. Cars, scooters and walkers all change position between frames. Only a small timestamp overlay.",
-      "quality_evidence": {
-        "method": "Visual inspection of two decoded live frames 5 s apart (paired_frames)",
-        "visual_inspected": true,
-        "checked_at": "2026-09-18T17:00:18+00:00",
-        "motion_observed": true,
-        "evidence_paths": [
-          "frames/streets-worldwide/bangkok-soi11-a.jpg",
-          "frames/streets-worldwide/bangkok-soi11-b.jpg"
-        ]
-      },
-      "validation": {
-        "checked_at": "2026-09-18T17:00:18+00:00",
-        "is_live": true,
-        "playable": true,
-        "method": "yt-dlp metadata live_status=is_live, playable_in_embed=true; ffmpeg decoded the live stream",
-        "resolution": [
-          1920,
-          1080
-        ],
-        "motion_observed": true,
-        "live_since": "2024-12-15T12:25:29+00:00",
-        "limitations": "short sample; activity varies by hour"
-      },
-      "provenance": {
-        "research_file": "streets-worldwide.json",
-        "source": {
-          "channel_url": "https://www.youtube.com/channel/UCmYyJaUxYiF5IbLx-0jFXHQ",
-          "found_via": "search: live camera street walking people 24/7"
-        }
-      },
-      "check": {
-        "verdict": "live",
-        "checked": "2026-09-18T17:00:18+00:00",
-        "method": "yt-dlp metadata live_status=is_live, playable_in_embed=true; ffmpeg decoded the live stream",
-        "embed": "verified",
-        "embed_reason": "Positive source playback evidence; see validation."
-      },
-      "audio": "unknown",
-      "ads": "unknown",
-      "video_id": "UemFRPrl1hk"
-    },
-    {
       "name": "Sukhumvit at Soi 19, Bangkok",
       "location": "Bangkok, Thailand",
       "country": "Thailand",
@@ -71279,8 +71113,8 @@
         "embed": "ok",
         "embed_reason": "embed page returns the video title, plays without login"
       },
-      "audio": "unknown",
-      "audio_basis": "not established by listening; plays when sound is on, Shift+M silences it if it turns out to be music",
+      "audio": "music",
+      "audio_basis": "the title ends LOFI and the channel lays a music bed over its own camera, so the stream is dealt with its sound off",
       "tags": [
         "seoul",
         "hangang",
@@ -73610,7 +73444,7 @@
       "url": "https://www.youtube.com/embed/dfVK7ld38Ys?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=dfVK7ld38Ys",
       "requires_login": false,
-      "last_verified": "2026-09-17",
+      "last_verified": "2026-12-21",
       "notes": "The busiest pedestrian crossing on Earth from a fixed high camera, running continuously since November 2025. Every two minutes three thousand people cross at once; at four in the morning one person crosses alone under the screens. Carried on a broadcaster's channel but it is an unmanned fixed camera, not a news programme.",
       "lat": 35.6595,
       "lng": 139.7005,
@@ -73654,7 +73488,15 @@
         "busy",
         "always-on"
       ],
-      "ads": "yes"
+      "ads": "yes",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2025-11-12, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      }
     },
     {
       "name": "Godzilla plaza crossing, Kabukicho",
@@ -75544,7 +75386,7 @@
       "url": "https://www.youtube.com/embed/v7xySvhug0Y?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=v7xySvhug0Y",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-21",
       "notes": "Live public stream metadata verified; in-app playback, current frame motion, and camera alignment not yet visually verified. Activity varies by hour.",
       "scene_set": "camera-expansion-2026-09-18",
       "pose": {
@@ -75566,13 +75408,11 @@
       ],
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T14:00:16.887957+00:00",
-        "method": "metadata",
-        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
-        "embed": "metadata-ok",
-        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
-        "in_app_playback_verified": false,
-        "research_ref": "research/camera-expansion-plan.json#v7xySvhug0Y"
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2024-09-14, no endDate",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "audio_basis": "Not verified by listening.",
@@ -75582,7 +75422,14 @@
         "public-webcam",
         "outdoor"
       ],
-      "ads": "unknown"
+      "ads": "unknown",
+      "live_window": {
+        "tz": "Pacific/Auckland",
+        "from": "06:00",
+        "to": "00:30",
+        "source": "Quoted from the stream description, read 2026-12-21: the airport operates 0600-0030 NZST/NZDT",
+        "note": "Wellington has a curfew, so outside these hours the frame is an empty apron. The camera auto-tracks aircraft by ADS-B, which is the whole point of dealing it."
+      }
     },
     {
       "name": "Manu Bay surf break, Raglan",
@@ -85881,6 +85728,422 @@
         "embed_reason": "Embed page returned the stream title, so the stream is embeddable.",
         "in_app_playback_verified": false
       }
+    },
+    {
+      "name": "Castro Street",
+      "location": "San Francisco, California",
+      "country": "United States",
+      "category": "city",
+      "provider": "Castro Street Cam 1",
+      "kind": "youtube",
+      "video_id": "EeRpDsNdq_g",
+      "url": "https://www.youtube.com/embed/EeRpDsNdq_g?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=EeRpDsNdq_g",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"Castro Street Cam 1 Live Stream Dec 17\". The operator's channel @castrostreetcam and its /live route. Each numbered Castro cam has its own channel, so that route is safe here, and the title names Cam 1. This operator restarts the stream every few days with a dated title, so expect this id to die again soon.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 37.7609,
+        "lng": -122.435,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "medium: dated prior operator/location research; approximate site coordinates, not calibrated camera mount",
+        "position_kind": "approximate-site"
+      },
+      "timezone": "America/Los_Angeles",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-12-17",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "america",
+        "ca",
+        "california",
+        "city",
+        "outdoor",
+        "pedestrians",
+        "people",
+        "san francisco",
+        "street",
+        "traffic",
+        "united states",
+        "urban",
+        "us",
+        "usa",
+        "vehicles",
+        "walking",
+        "quality-4",
+        "score-4"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "pKKaof5b_gE"
+      ]
+    },
+    {
+      "name": "University of Washington Quad",
+      "location": "Seattle, Washington",
+      "country": "United States",
+      "category": "campus",
+      "provider": "UW Video",
+      "kind": "youtube",
+      "video_id": "e4IbEGi1WAI",
+      "url": "https://www.youtube.com/embed/e4IbEGi1WAI?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=e4IbEGi1WAI",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"UW Cherry Blossom Cam (facing west from Miller Hall)\". UW Video's own Campus Webcams page, under the heading Quad & Cherry Blossoms. That page is itself stale for the Lake Washington cam, so the id was confirmed against the watch page.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 47.6583,
+        "lng": -122.3077,
+        "alt_m": null,
+        "heading": 270,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "approximate public subject/site coordinates; exact camera mount not aligned Heading from the stream's own title, \"facing west from Miller Hall\": Miller Hall stands on the east side of the Quad, so the camera looks west across it.",
+        "position_kind": "approximate-site",
+        "orientation_status": "from-title"
+      },
+      "timezone": "America/Los_Angeles",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-10-19",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "campus",
+        "park",
+        "people",
+        "cherry blossoms"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "JfQTgK0k8XE"
+      ]
+    },
+    {
+      "name": "Allegiant Stadium, Mandalay Bay and I-15 traffic",
+      "location": "Las Vegas, Nevada, USA",
+      "country": "United States",
+      "category": "city",
+      "provider": "EarthCam",
+      "kind": "youtube",
+      "video_id": "1BPZdy1kRnw",
+      "url": "https://www.youtube.com/embed/1BPZdy1kRnw?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=1BPZdy1kRnw",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"EarthCam Live:  Allegiant Stadium (Las Vegas, NV)\". A title search, not EarthCam's Live tab, which holds 705 videos and showed no Las Vegas camera on its first page. A second id with the same title, MnyjqGMkzmw, embed-checks as gone, so this is the surviving one.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 36.084,
+        "lng": -115.183,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate: EarthCam says Staybridge Suites, looking north past Allegiant Stadium (left) and Mandalay Bay (right) toward the Strip skyline",
+        "position_kind": "approximate-site"
+      },
+      "timezone": "America/Los_Angeles",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, the embed page describes a live stream running over three hours",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "las vegas",
+        "nevada",
+        "usa",
+        "united states",
+        "us",
+        "america",
+        "united states of america",
+        "north america",
+        "city",
+        "urban",
+        "streets",
+        "buildings",
+        "allegiant stadium",
+        "raiders",
+        "mandalay bay",
+        "the strip",
+        "outdoor",
+        "skyline",
+        "stadium",
+        "traffic",
+        "cars",
+        "trucks",
+        "vacation",
+        "quality-4",
+        "score-4",
+        "busy",
+        "night lights"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "_rmUXOHSf0w"
+      ]
+    },
+    {
+      "name": "Illinois Main Quad",
+      "location": "Urbana-Champaign, Illinois",
+      "country": "United States",
+      "category": "campus",
+      "provider": "University of Illinois Urbana-Champaign",
+      "kind": "youtube",
+      "video_id": "GsCTrqe8XLY",
+      "url": "https://www.youtube.com/embed/GsCTrqe8XLY?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=GsCTrqe8XLY",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"Quad Cam\". The university's own channel @illinois1867 and its /live route; the sibling cams there are Alma Cam and Morrow Plots Cam, so the title is unambiguous. The university's campus-cams web page says the cameras are down, which is wrong - the YouTube stream is live.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 40.1075,
+        "lng": -88.2272,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "approximate public subject/site coordinates; exact camera mount not aligned",
+        "position_kind": "approximate-site",
+        "orientation_status": "unknown"
+      },
+      "timezone": "America/Chicago",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, streaming since 2026-11-12",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "campus",
+        "park",
+        "people"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "WyrkXojtRXk"
+      ]
+    },
+    {
+      "name": "Broadway and the Mariner Theatre",
+      "location": "Marine City, Michigan",
+      "country": "United States",
+      "category": "street",
+      "provider": "StreamTime Live",
+      "kind": "youtube",
+      "video_id": "QHclJVKPLqM",
+      "url": "https://www.youtube.com/embed/QHclJVKPLqM?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=QHclJVKPLqM",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"Marine City HomeTown   |  Marine City, Michigan  USA  |  StreamTime Live\". StreamTime Live renamed the stream rather than moving it: the title no longer says Mariner Theatre, but the description reads \"As the host of StreamTime LIVE's newest Hometown Cam, The Mariner is proudly showcasing ... Marine City\", which is the 1927 theatre on Broadway. Same host, same view.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 42.7205,
+        "lng": -82.4915,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "approximate site coordinates; exact camera mount unverified",
+        "position_kind": "approximate-site",
+        "orientation_status": "unknown"
+      },
+      "timezone": "America/Detroit",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now on StreamTime Live's channel",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "street",
+        "town",
+        "people"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "GFzyA9BkHW4"
+      ]
+    },
+    {
+      "name": "Cottages By The Sea Frederiksted St Croix",
+      "location": "Frederiksted, St. Croix",
+      "country": "U.S. Virgin Islands",
+      "category": "city",
+      "provider": "VisitStCroix.com",
+      "kind": "youtube",
+      "video_id": "qbwmX0KPhMk",
+      "url": "https://www.youtube.com/embed/qbwmX0KPhMk?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=qbwmX0KPhMk",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"Cottages by the Sea in Frederiksted, St Croix, USVI\". VisitStCroix.com's own Live tab, read 2026-12-21; the title names Frederiksted, the far end of the island from the Christiansted sibling.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 17.70089,
+        "lng": -64.88625,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate discovery-map point; operator video title/description used to cross-check place. Not survey-verified.",
+        "position_kind": "approximate-site"
+      },
+      "timezone": "America/St_Thomas",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, the channel's own Live tab lists it as live with 10 watching",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "cottages by the sea frederiksted st croix",
+        "frederiksted, st. croix",
+        "u.s. virgin islands",
+        "st croix",
+        "city",
+        "outdoor",
+        "live webcam",
+        "frederiksted",
+        "st. croix",
+        "wave",
+        "caribbean",
+        "quality-3",
+        "score-3"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "lm1f6_4XB9g"
+      ]
+    },
+    {
+      "name": "Schooner Bay Christiansted St Croix USVI",
+      "location": "Christiansted, St. Croix",
+      "country": "U.S. Virgin Islands",
+      "category": "city",
+      "provider": "VisitStCroix.com",
+      "kind": "youtube",
+      "video_id": "gS_FLu_dpIw",
+      "url": "https://www.youtube.com/embed/gS_FLu_dpIw?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=gS_FLu_dpIw",
+      "requires_login": false,
+      "last_verified": "2026-12-21",
+      "notes": "Re-pinned 2026-12-21 after the id in the list died. YouTube title at the time: \"Schooner Bay Cam in St. Croix in the US Virgin Islands.\". VisitStCroix.com's own Live tab, read 2026-12-21; the title names Schooner Bay and Christiansted Harbour, so it is not the operator's Frederiksted sibling.",
+      "scene_set": "repin-2026-12-21",
+      "in_sets": [
+        "repin-2026-12-21"
+      ],
+      "pose": {
+        "lat": 17.74781,
+        "lng": -64.69732,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate discovery-map point; operator video title/description used to cross-check place. Not survey-verified.",
+        "position_kind": "approximate-site"
+      },
+      "timezone": "America/St_Thomas",
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-21",
+        "reason": "live now, the channel's own Live tab lists it as live with 2 watching",
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "schooner bay christiansted st croix usvi",
+        "christiansted, st. croix",
+        "u.s. virgin islands",
+        "st croix",
+        "city",
+        "outdoor",
+        "live webcam",
+        "christiansted",
+        "st. croix",
+        "palm",
+        "pool",
+        "harbor",
+        "water",
+        "caribbean",
+        "quality-3",
+        "score-3"
+      ],
+      "ads": "unknown",
+      "previous_ids": [
+        "LcjRMvb-yOg"
+      ]
     }
   ],
   "rejects": [
@@ -85925,17 +86188,6 @@
       "video_id": "a1mcaV3Sf9U, i10aOLMK76k",
       "watch_url": "https://www.youtube.com/watch?v=a1mcaV3Sf9U",
       "reject_reason": "Rotating multi-cam channels that cut between locations on their own schedule. The app already rotates, and the caption would be wrong half the time.",
-      "rejected_at": "2026-09-17",
-      "from_set": "philippines-italy-south-korea"
-    },
-    {
-      "name": "Ponte delle Guglie, Venice",
-      "location": "Venice, Veneto, Italy",
-      "country": "Italy",
-      "kind": "youtube",
-      "video_id": "mt7uE-n0YPI",
-      "watch_url": "https://www.youtube.com/watch?v=mt7uE-n0YPI",
-      "reject_reason": "Live and popular, but a fourth Venice view. Held out to keep the Italy set varied; its embed was not tested. Promote it if you want more Venice.",
       "rejected_at": "2026-09-17",
       "from_set": "philippines-italy-south-korea"
     },
@@ -86534,24 +86786,6 @@
       "video_id": "hm9iAviOZ20"
     },
     {
-      "name": "Toronto 4K LIVE Cam",
-      "reject_reason": "Lofi music stream overlay rather than a plain webcam.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Toronto, Ontario",
-      "country": "Canada",
-      "video_id": "bbjwotvAvDM"
-    },
-    {
-      "name": "Peace Bridge inspection lanes",
-      "reject_reason": "Border-crossing surveillance view, not scenic.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Fort Erie, Ontario",
-      "country": "Canada",
-      "video_id": "WPMgP2C3_co"
-    },
-    {
       "name": "Antarctica, any camera",
       "reject_reason": "No genuinely live Antarctic webcam is on YouTube today; the live-filtered search returns only Greenland, ISS and penguin-exhibit streams.",
       "rejected_at": "2026-09-17",
@@ -86634,13 +86868,12 @@
       ]
     },
     {
-      "name": "Shibuya Scramble Crossing (FNN and ANN)",
-      "reject_reason": "Run by news channels rather than as standalone webcams.",
+      "name": "Shibuya Scramble Crossing on ANN",
+      "reject_reason": "ANN runs its crossing view inside news programming rather than as a standalone camera. FNN's own fixed camera on the same crossing was promoted out of this group on 2026-12-21: its page carries nothing but the view, which is the Kaaba case, a broadcaster operating a plain webcam rather than a rolling news feed.",
       "rejected_at": "2026-09-17",
       "kind": "youtube",
       "location": "Shibuya, Tokyo",
-      "country": "Japan",
-      "video_id": "dfVK7ld38Ys"
+      "country": "Japan"
     },
     {
       "name": "Singapore skyline (lofi stream) and RailCam Singapore",
@@ -86677,15 +86910,6 @@
       "location": "New South Wales and Victoria",
       "country": "Australia",
       "video_id": "dypAtzvl24s"
-    },
-    {
-      "name": "Wellington Airport webcam",
-      "reject_reason": "Surveillance-style view and the operator notes the camera dome is damaged.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Wellington",
-      "country": "New Zealand",
-      "video_id": "v7xySvhug0Y"
     },
     {
       "name": "Tokyo Bay lofi, Japan Walk, Tokyo Now, Armchair Traveler, Earth Now, Cam Nomad, SkylineWebcams",
@@ -86909,15 +87133,6 @@
       "video_id": "2qj5fiaShzY"
     },
     {
-      "name": "EarthCam Abbey Road crossing",
-      "reject_reason": "Street-level zebra crossing with no horizon or depth for an orbit-to-ground dive.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "St John's Wood, London",
-      "country": "United Kingdom",
-      "video_id": "zMCea32gpmg"
-    },
-    {
       "name": "London Underground first-person journey",
       "reject_reason": "Moving on-board footage, not a fixed camera.",
       "rejected_at": "2026-09-17",
@@ -86928,30 +87143,14 @@
     },
     {
       "name": "Santa Claus Village, Rovaniemi",
-      "reject_reason": "Commercial tourist courtyard, little scenic value from above.",
-      "rejected_at": "2026-09-17",
+      "reject_reason": "Made private by its owner, checked 2026-12-21: both the watch and the embed page return the bare YouTube title and ask for a sign-in, and the canonical URL degrades to youtube.com/undefined. It had also been held once as a commercial tourist courtyard, but Lapland at Christmas is squarely in taste, so this is a camera to replace rather than a view to avoid.",
+      "rejected_at": "2026-12-21",
       "kind": "youtube",
       "location": "Rovaniemi, Lapland",
       "country": "Finland",
-      "video_id": "Cp4RRAEgpeU"
-    },
-    {
-      "name": "Danish forest wildlife cam",
-      "reject_reason": "Close-up woodland cam with no landscape or horizon to dive into.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Jutland",
-      "country": "Denmark",
-      "video_id": "F0GOOP82094"
-    },
-    {
-      "name": "Oxford Broad Street",
-      "reject_reason": "View partly obscured by building restoration works.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Oxford",
-      "country": "United Kingdom",
-      "video_id": "h8glPXsnezU"
+      "video_id": "Cp4RRAEgpeU",
+      "how_to_repin": "Look for another Santa Claus Village or Rovaniemi camera: the village runs its own cams at santaclausvillage.info and Visit Rovaniemi links several, so search YouTube live for \"Rovaniemi live\" and \"Joulupukin Pajakyla\" and check the Visit Rovaniemi channel's Live tab.",
+      "last_attempt": "2026-12-21: the shipped id Cp4RRAEgpeU is private, no replacement searched for yet."
     },
     {
       "name": "Held in reserve: Fort William, Port of Helsinki, Lucerne, Oslo, Thorbjorn volcano",
@@ -87122,40 +87321,12 @@
       "video_id": "3ePX31k_M6Q"
     },
     {
-      "name": "Zoo and aquarium penguin and otter cams (Moody Gardens, St Louis, Monterey, Seattle, Vancouver)",
-      "reject_reason": "Indoor exhibits with no horizon, and their lighting follows facility hours rather than the sun.",
+      "name": "Zoo and aquarium penguin and otter cams (St Louis, Monterey, Seattle, Vancouver)",
+      "reject_reason": "Indoor exhibits with no horizon, and their lighting follows facility hours rather than the sun. Moody Gardens was promoted out of this group on 2026-12-21: busy human places including zoos are in taste, and that one is live and embeds.",
       "rejected_at": "2026-09-17",
       "kind": "youtube",
       "location": "Various",
-      "country": "United States",
-      "video_id": "HHp4rjhJsWI"
-    },
-    {
-      "name": "Brooks Falls bear cam",
-      "reject_reason": "Solar-powered and described as live whenever there is power, on a seasonal bear run, so it fails the round-the-clock rule.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Katmai National Park, Alaska",
-      "country": "United States",
-      "video_id": "J7ZrIDvqlic"
-    },
-    {
-      "name": "Zebra migration at Meno a Kwena",
-      "reject_reason": "Seasonal migration cam with a high risk of going dark outside the migration.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Boteti River",
-      "country": "Botswana",
-      "video_id": "RZFMYVNhd4k"
-    },
-    {
-      "name": "International Wolf Center",
-      "reject_reason": "The description advertises best viewing hours, and it is an enclosure rather than a landscape.",
-      "rejected_at": "2026-09-17",
-      "kind": "youtube",
-      "location": "Ely, Minnesota",
-      "country": "United States",
-      "video_id": "5e4lsEe4Vew"
+      "country": "United States"
     },
     {
       "name": "Indoor prayer rooms and altar cams",
@@ -87968,81 +88139,6 @@
       ]
     },
     {
-      "name": "Castro Street",
-      "location": "San Francisco, California",
-      "category": "city",
-      "provider": "Castro Street Cam 1",
-      "timezone": "America/Los_Angeles",
-      "video_id": "pKKaof5b_gE",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-09-19. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 37.7609,
-        "lng": -122.435,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "medium: dated prior operator/location research; approximate site coordinates, not calibrated camera mount",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "america",
-        "ca",
-        "california",
-        "city",
-        "outdoor",
-        "pedestrians",
-        "people",
-        "san francisco",
-        "street",
-        "traffic",
-        "united states",
-        "urban",
-        "us",
-        "usa",
-        "vehicles",
-        "walking",
-        "quality-4",
-        "score-4"
-      ]
-    },
-    {
-      "name": "University of Washington Quad",
-      "location": "Seattle, Washington",
-      "category": "campus",
-      "provider": "UW Video",
-      "timezone": "America/Los_Angeles",
-      "video_id": "JfQTgK0k8XE",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-09-21. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 47.6583,
-        "lng": -122.3077,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "approximate public subject/site coordinates; exact camera mount not aligned",
-        "position_kind": "approximate-site",
-        "orientation_status": "unknown"
-      },
-      "tags": [
-        "campus",
-        "park",
-        "people",
-        "cherry blossoms"
-      ]
-    },
-    {
       "name": "Tehachapi Depot",
       "location": "Tehachapi, California",
       "category": "railway",
@@ -88168,59 +88264,6 @@
         "latin america",
         "quality-3",
         "score-3"
-      ]
-    },
-    {
-      "name": "Allegiant Stadium, Mandalay Bay and I-15 traffic",
-      "location": "Las Vegas, Nevada, USA",
-      "category": "city",
-      "provider": "EarthCam",
-      "timezone": "America/Los_Angeles",
-      "video_id": "_rmUXOHSf0w",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-10-19. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 36.084,
-        "lng": -115.183,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Approximate: EarthCam says Staybridge Suites, looking north past Allegiant Stadium (left) and Mandalay Bay (right) toward the Strip skyline",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "las vegas",
-        "nevada",
-        "usa",
-        "united states",
-        "us",
-        "america",
-        "united states of america",
-        "north america",
-        "city",
-        "urban",
-        "streets",
-        "buildings",
-        "allegiant stadium",
-        "raiders",
-        "mandalay bay",
-        "the strip",
-        "outdoor",
-        "skyline",
-        "stadium",
-        "traffic",
-        "cars",
-        "trucks",
-        "vacation",
-        "quality-4",
-        "score-4",
-        "busy",
-        "night lights"
       ]
     },
     {
@@ -88732,36 +88775,6 @@
       ]
     },
     {
-      "name": "Illinois Main Quad",
-      "location": "Urbana-Champaign, Illinois",
-      "category": "campus",
-      "provider": "University of Illinois Urbana-Champaign",
-      "timezone": "America/Chicago",
-      "video_id": "WyrkXojtRXk",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-11-12. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 40.1075,
-        "lng": -88.2272,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "approximate public subject/site coordinates; exact camera mount not aligned",
-        "position_kind": "approximate-site",
-        "orientation_status": "unknown"
-      },
-      "tags": [
-        "campus",
-        "park",
-        "people"
-      ]
-    },
-    {
       "name": "Presidente InterContinental beach cove",
       "location": "Cozumel, Quintana Roo, Mexico",
       "category": "beach",
@@ -89113,36 +89126,6 @@
         "playroom",
         "quality-3",
         "score-3"
-      ]
-    },
-    {
-      "name": "Broadway and the Mariner Theatre",
-      "location": "Marine City, Michigan",
-      "category": "street",
-      "provider": "StreamTime Live",
-      "timezone": "America/Detroit",
-      "video_id": "GFzyA9BkHW4",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-10-19. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 42.7205,
-        "lng": -82.4915,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "approximate site coordinates; exact camera mount unverified",
-        "position_kind": "approximate-site",
-        "orientation_status": "unknown"
-      },
-      "tags": [
-        "street",
-        "town",
-        "people"
       ]
     },
     {
@@ -89589,7 +89572,8 @@
         "score-3",
         "busy",
         "night lights"
-      ]
+      ],
+      "last_attempt": "2026-12-21: not found, and the view may have left YouTube altogether. EarthCam's /live resolved to a Fort Myers sibling, @EarthCam/search ignores the query, and EarthCam's own EarthCams playlist of 18 live cams holds no Philadelphia entry. The Franklin Institute's live page embeds EarthCam's own player and links only earthcam.com/usa/pennsylvania/philadelphia/?cam=philly, with no YouTube id. Treat the EarthCam playlist as the check next time rather than /live."
     },
     {
       "name": "Wildwood sign and boardwalk entrance",
@@ -90095,45 +90079,6 @@
       ]
     },
     {
-      "name": "Cottages By The Sea Frederiksted St Croix",
-      "location": "Frederiksted, St. Croix",
-      "category": "city",
-      "provider": "VisitStCroix.com",
-      "timezone": "America/St_Thomas",
-      "video_id": "lm1f6_4XB9g",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-10-24. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 17.70089,
-        "lng": -64.88625,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Approximate discovery-map point; operator video title/description used to cross-check place. Not survey-verified.",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "cottages by the sea frederiksted st croix",
-        "frederiksted, st. croix",
-        "u.s. virgin islands",
-        "st croix",
-        "city",
-        "outdoor",
-        "live webcam",
-        "frederiksted",
-        "st. croix",
-        "wave",
-        "caribbean",
-        "quality-3",
-        "score-3"
-      ]
-    },
-    {
       "name": "Palms at Pelican Cove Beach Resort STX",
       "location": "Christiansted, St. Croix",
       "category": "beach",
@@ -90220,48 +90165,6 @@
         "caribbean",
         "quality-4",
         "score-4"
-      ]
-    },
-    {
-      "name": "Schooner Bay Christiansted St Croix USVI",
-      "location": "Christiansted, St. Croix",
-      "category": "city",
-      "provider": "VisitStCroix.com",
-      "timezone": "America/St_Thomas",
-      "video_id": "LcjRMvb-yOg",
-      "kind": "youtube",
-      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: gone. The video is gone from YouTube outright.",
-      "rejected_at": "2026-11-16",
-      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
-      "pose": {
-        "lat": 17.74781,
-        "lng": -64.69732,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "Approximate discovery-map point; operator video title/description used to cross-check place. Not survey-verified.",
-        "position_kind": "approximate-site"
-      },
-      "tags": [
-        "schooner bay christiansted st croix usvi",
-        "christiansted, st. croix",
-        "u.s. virgin islands",
-        "st croix",
-        "city",
-        "outdoor",
-        "live webcam",
-        "christiansted",
-        "st. croix",
-        "palm",
-        "pool",
-        "harbor",
-        "water",
-        "caribbean",
-        "quality-3",
-        "score-3"
       ]
     },
     {
@@ -90505,7 +90408,8 @@
         "quality-4",
         "score-4",
         "balneário camboriú"
-      ]
+      ],
+      "last_attempt": "2026-12-21: do not re-pin without a check, and probably do not re-pin at all. CLIMA BC starts a NEW dated stream nearly every day (\"Balneario Camboriu ao vivo - DOMINGO 20/12/2026\", \"SABADO ... 19/12/2026\"), so the operator has no stable id and that is why this one died; another id will die the same way inside a day. A candidate exists - XQ9MBlM0kCU, \"Balneario Camboriu ao vivo - Avenida Atlantica\", a 24h feed of several central cameras, 591K views, embed-checks fine - but it could not be confirmed as CLIMA BC's rather than a rival's. Only worth pinning if an operator with a permanent id is found instead."
     },
     {
       "name": "Barra Funda Railway Hub Sao Paulo",
@@ -91024,7 +90928,8 @@
         "stall",
         "quality-4",
         "score-4"
-      ]
+      ],
+      "last_attempt": "2026-12-21: not found, and not ruled out. No YouTube channel exists for Martin Zapf or Gefluegelhof Zapf that could be found; @gefluegelhof-zapf and @zapf-hof both 404, and a German search for Huehnerstall Livestream Zapf returned only unrelated poultry cams (Kipster, Pusztafuchs, US homesteads). One more German query was not run for want of credits. Try the farm's own website for an embedded player before searching YouTube again."
     },
     {
       "name": "Elbe Shipspotting, Grauerort",
@@ -91233,7 +91138,8 @@
         "vacation",
         "quality-3",
         "score-3"
-      ]
+      ],
+      "last_attempt": "2026-12-21: not found, and the municipality is the wrong channel. @dimosrodouofficial (UCCkxPRQzGuTLjwZMVWeoUug) carries nothing but council-meeting and press-conference replays, no webcam of any kind; @dhmosrodoy 404s. A Greek query returned only non-YouTube portals (skylinewebcams, rodos-rhodes.com, webcameras.gr, meteolive.gr). Neither of the two Rhodes ids already shipped was encountered, so this is not a duplicate of those. Next time look for a hotel or beach-bar operator rather than the council."
     },
     {
       "name": "Zailiysky Alatau above Almaty",
@@ -92810,6 +92716,59 @@
       "rejected_at": "2026-12-21",
       "how_to_repin": "Do not re-pin. The live id for this view is IcTMxC_k57A and it is already shipped. If that one dies, look for the next live id on @GiGAeyesLiveTV rather than reviving this archive.",
       "last_attempt": "2026-12-21: settled with one Alexandria youtube-com videos/video_details call per id (5 credits each). length_seconds 0 is the tell for a live broadcast; any non-zero length is a recording or an ended stream, and the watch-page scrape cannot show it because of the trimming problem."
+    },
+    {
+      "name": "Sukhumvit Soi 11 nightlife street, Bangkok",
+      "location": "Khlong Toei Nuea, Watthana, Bangkok, Thailand",
+      "country": "Thailand",
+      "category": "street",
+      "provider": "The Real Samui Webcam (El Gaucho Soi 11)",
+      "kind": "youtube",
+      "video_id": "UemFRPrl1hk",
+      "watch_url": "https://www.youtube.com/watch?v=UemFRPrl1hk",
+      "reject_reason": "A nightlife street, which Anthony's content rule bars alongside bars and clubs. Its own name said \"nightlife street\", its tags carried nightlife and bars, and the operator is a Soi 11 venue, El Gaucho; it was busiest at night by its own notes, so the kitchen TV would land on a bar street at midnight. It shipped in the 2026-09-18 bulk import and no check read a name or a tag for venue words until 2026-12-21. The Soi 19 camera at Asok stays: that one is an intersection with the Skytrain and Terminal 21 and carries no nightlife tag.",
+      "rejected_at": "2026-12-21",
+      "how_to_repin": "Do not re-pin. Bangkok is wanted, but on a street that is not a nightlife strip; the Soi 19 camera already covers Sukhumvit.",
+      "pose": {
+        "lat": 13.7437,
+        "lng": 100.5557,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Stream title names El Gaucho on Sukhumvit Soi 11; map check of the soi",
+        "position_kind": "approximate-site"
+      },
+      "tags": [
+        "khlong toei nuea",
+        "watthana",
+        "bangkok",
+        "thailand",
+        "th",
+        "tha",
+        "asia",
+        "southeast asia",
+        "street",
+        "city",
+        "urban",
+        "people",
+        "sukhumvit",
+        "soi 11",
+        "outdoor",
+        "nightlife",
+        "bars",
+        "taxis",
+        "motorbikes",
+        "pedestrians",
+        "night",
+        "busy",
+        "vacation",
+        "quality-5",
+        "score-5",
+        "night lights"
+      ]
     }
   ],
   "audio_notes": [

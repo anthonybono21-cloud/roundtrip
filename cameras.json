@@ -71496,57 +71496,6 @@
       "ads": "yes"
     },
     {
-      "name": "Gwanghwamun and Gyeongbokgung",
-      "location": "Seoul, South Korea",
-      "country": "South Korea",
-      "category": "landmark",
-      "provider": "GiGAeyes Live TV (KT)",
-      "kind": "youtube",
-      "video_id": "cCRm_ZwxH1w",
-      "url": "https://www.youtube.com/embed/cCRm_ZwxH1w?autoplay=1&mute=1",
-      "watch_url": "https://www.youtube.com/watch?v=cCRm_ZwxH1w",
-      "requires_login": false,
-      "last_verified": "2026-09-18",
-      "notes": "Public operator-published webcam. Current camera mount and view alignment need verification. Live video IDs may change on restart. ",
-      "scene_set": "camera-expansion-2026-09-18",
-      "pose": {
-        "lat": 37.576,
-        "lng": 126.977,
-        "alt_m": null,
-        "heading": null,
-        "pitch": null,
-        "fov": null,
-        "aligned": false,
-        "confidence": "low",
-        "basis": "approximate site coordinates; exact camera mount unverified",
-        "position_kind": "approximate-site",
-        "orientation_status": "unknown"
-      },
-      "timezone": "Asia/Seoul",
-      "in_sets": [
-        "camera-expansion-2026-09-18"
-      ],
-      "check": {
-        "verdict": "live",
-        "checked": "2026-09-18T14:15:43.711148+00:00",
-        "method": "YouTube live page ytInitialPlayerResponse",
-        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
-        "embed": "metadata-ok",
-        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
-        "in_app_playback_verified": false,
-        "research_ref": "research/camera-expansion-plan.json#cCRm_ZwxH1w"
-      },
-      "audio": "unknown",
-      "audio_basis": "Not verified by listening.",
-      "tags": [
-        "landmark",
-        "palace",
-        "square",
-        "people"
-      ],
-      "ads": "unknown"
-    },
-    {
       "name": "Han River at Banpo Bridge",
       "location": "Seoul, South Korea",
       "country": "South Korea",
@@ -92806,6 +92755,61 @@
       "reject_reason": "Good village-square view, but the operator restarts the stream every day so it records properly, which means a new video id daily. Nothing to pin to. Worth revisiting only if the channel ever publishes a permanent id.",
       "rejected_at": "2026-11-30",
       "how_to_repin": "Search the channel's live tab for the current day's stream; the view is the church square of the Val d'Isere ski village."
+    },
+    {
+      "name": "Gwanghwamun and Gyeongbokgung",
+      "location": "Seoul, South Korea",
+      "country": "South Korea",
+      "category": "landmark",
+      "provider": "GiGAeyes Live TV (KT)",
+      "kind": "youtube",
+      "video_id": "cCRm_ZwxH1w",
+      "url": "https://www.youtube.com/embed/cCRm_ZwxH1w?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=cCRm_ZwxH1w",
+      "requires_login": false,
+      "last_verified": "2026-09-18",
+      "notes": "Public operator-published webcam. Current camera mount and view alignment need verification. Live video IDs may change on restart. ",
+      "scene_set": "camera-expansion-2026-09-18",
+      "pose": {
+        "lat": 37.576,
+        "lng": 126.977,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "approximate site coordinates; exact camera mount unverified",
+        "position_kind": "approximate-site",
+        "orientation_status": "unknown"
+      },
+      "timezone": "Asia/Seoul",
+      "in_sets": [
+        "camera-expansion-2026-09-18"
+      ],
+      "check": {
+        "verdict": "live",
+        "checked": "2026-09-18T14:15:43.711148+00:00",
+        "method": "YouTube live page ytInitialPlayerResponse",
+        "reason": "Live broadcast evidence; present scene activity is not guaranteed.",
+        "embed": "metadata-ok",
+        "embed_reason": "Positive YouTube embed metadata; device playback untested.",
+        "in_app_playback_verified": false,
+        "research_ref": "research/camera-expansion-plan.json#cCRm_ZwxH1w"
+      },
+      "audio": "unknown",
+      "audio_basis": "Not verified by listening.",
+      "tags": [
+        "landmark",
+        "palace",
+        "square",
+        "people"
+      ],
+      "ads": "unknown",
+      "reject_reason": "The same Gwanghwamun view as IcTMxC_k57A, which is already in the list. GiGAeyes Live TV publishes the live camera and also archived segments of it, and the 2026-09-18 import pinned an archive: YouTube's own video_details says cCRm_ZwxH1w is is_unlisted true with length_seconds 1810, a fixed half-hour, while IcTMxC_k57A on the same channel with the identical title is is_unlisted false with length_seconds 0, which is what a running broadcast reads. So this record was dealing a thirty-minute recording as a live camera, and the gate was in the deck twice.",
+      "rejected_at": "2026-12-21",
+      "how_to_repin": "Do not re-pin. The live id for this view is IcTMxC_k57A and it is already shipped. If that one dies, look for the next live id on @GiGAeyesLiveTV rather than reviving this archive.",
+      "last_attempt": "2026-12-21: settled with one Alexandria youtube-com videos/video_details call per id (5 credits each). length_seconds 0 is the tell for a live broadcast; any non-zero length is a recording or an ended stream, and the watch-page scrape cannot show it because of the trimming problem."
     }
   ],
   "audio_notes": [

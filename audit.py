@@ -186,6 +186,81 @@ def check_content_rule(cams):
     return out
 
 
+def _reject_key(c):
+    return c.get('video_id') or c.get('url') or c.get('name')
+
+
+def check_shipped_and_rejected(cams, rejects):
+    """A camera must not also sit in rejects. Thirteen of them did.
+
+    The Sep 18 bulk import re-added cameras that had been rejected the day before,
+    and nothing noticed until 2026-12-21 because every check until then was handed
+    the cameras array alone. A record in both places is a contradiction: either the
+    rejection is stale and should be deleted, or the camera should not be shipped.
+    """
+    rej = {}
+    for c in rejects:
+        rej.setdefault(_reject_key(c), []).append(c)
+    out = []
+    for c in cams:
+        vid = c.get('video_id')
+        if vid and vid in rej:
+            why = (rej[vid][0].get('reject_reason') or '').strip()
+            out.append('%s is also in rejects: %s' % (c['name'], why[:90]))
+    return out
+
+
+def check_reject_duplicates(rejects):
+    """Rejects is a work queue, so a doubled entry is a doubled bill.
+
+    A re-pin worker reading the queue would spend credits twice on the same camera,
+    and two copies can carry how_to_repin notes that disagree.
+    """
+    counts = collections.Counter(_reject_key(c) for c in rejects)
+    return ['%s appears %d times in rejects' % (k, n)
+            for k, n in counts.items() if n > 1]
+
+
+def check_same_view_twice(cams):
+    """Two records for one view, under different ids, which the id check cannot see.
+
+    Found on 2026-12-21: Gwanghwamun was in the list from the September import and
+    was re-pinned again in November under a new id, so the same gate was dealt twice.
+    The test is deliberately narrow - one name's distinctive words are a subset of
+    the other's, and the two sit within about 2 km - because a town can honestly hold
+    a harbour cam and a main-street cam. Even so it is a prompt to read the two
+    records, never a verdict, so the rows are parenthesised and are not counted:
+    Copacabana Posto 3 and Posto 6 really are different stretches of sand.
+    """
+    stop = {'live', 'cam', 'camera', 'webcam', 'view', 'from', 'the', 'and', 'over',
+            'beach', 'city', 'town', 'street', 'port', 'bay', 'park', 'panorama',
+            'panoramic'}
+
+    def words(c):
+        return {w for w in re.findall(r'[a-z]{4,}', (c.get('name') or '').lower())
+                if w not in stop}
+
+    out = []
+    for i, a in enumerate(cams):
+        pa = a.get('pose') or {}
+        if pa.get('lat') is None:
+            continue
+        wa = words(a)
+        if not wa:
+            continue
+        for b in cams[i + 1:]:
+            pb = b.get('pose') or {}
+            if pb.get('lat') is None:
+                continue
+            if abs(pa['lat'] - pb['lat']) > 0.02 or abs(pa['lng'] - pb['lng']) > 0.02:
+                continue
+            wb = words(b)
+            if wb and (wa <= wb or wb <= wa):
+                out.append('(%s and %s name the same thing within 2 km)'
+                           % (a['name'], b['name']))
+    return out
+
+
 CHECKS = [
     ('duplicate video ids', check_ids),
     ('coordinates', check_poses),
@@ -193,12 +268,19 @@ CHECKS = [
     ('timezone against coordinate', check_timezones),
     ('live windows', check_windows),
     ('venue cams that do not meet the live-music exception', check_content_rule),
+    ('the same view listed twice under different ids', check_same_view_twice),
+]
+
+# These read the rejects array too, which every check above is blind to.
+CROSS_CHECKS = [
+    ('cameras that are also in the rejects array', check_shipped_and_rejected),
 ]
 
 
 def main():
-    cams = json.loads((D / 'cameras.json').read_text(encoding='utf-8'))['cameras']
-    print('%d cameras\n' % len(cams))
+    doc = json.loads((D / 'cameras.json').read_text(encoding='utf-8'))
+    cams, rejects = doc['cameras'], doc.get('rejects', [])
+    print('%d cameras, %d rejects\n' % (len(cams), len(rejects)))
     findings = 0
     for title, fn in CHECKS:
         rows = fn(cams)
@@ -207,6 +289,17 @@ def main():
         print('%s: %s' % (title, 'nothing' if not rows else ''))
         for r in rows:
             print('   %s' % r)
+    for title, fn in CROSS_CHECKS:
+        rows = fn(cams, rejects)
+        findings += len(rows)
+        print('%s: %s' % (title, 'nothing' if not rows else ''))
+        for r in rows:
+            print('   %s' % r)
+    rows = check_reject_duplicates(rejects)
+    findings += len(rows)
+    print('%s: %s' % ('the same camera rejected twice', 'nothing' if not rows else ''))
+    for r in rows:
+        print('   %s' % r)
     print('\n%d thing%s to look at.' % (findings, '' if findings == 1 else 's'))
     # The content-rule check is a prompt to read the camera, not a verdict: a beach
     # seen from a bar terrace is scenery and belongs in the list.

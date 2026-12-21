@@ -286,14 +286,28 @@ const big = await page.evaluate(n => {
   window.Roundtrip.publishDead();
   return n;
 }, 150);
-// the pieces leave as separate fetches, so wait for the set to arrive
-// (each one carries the count, so we know when we have them all).
+/* The pieces leave as separate fetches, so they have to be waited for. And
+   the page publishes its whole ledger again 11 s after load, so more than one
+   publish can land in here - which is exactly why every piece carries the `at`
+   of the publish it belongs to. Group by that `at` and take the newest
+   complete group, which is the algorithm a reader of the topic has to use
+   anyway. Asserting over every captured message instead made this check pass
+   or fail on how fast the run happened to be. */
+function newestComplete(){
+  const byAt = new Map();
+  for (const r of reports.filter(r => r.kind === 'cam-dead')){
+    if (!byAt.has(r.at)) byAt.set(r.at, []);
+    byAt.get(r.at).push(r);
+  }
+  const complete = [...byAt.entries()].filter(([, g]) => g.length >= g[0].parts);
+  complete.sort(([a], [b]) => b.localeCompare(a));   // newest publish first
+  return complete.length ? complete[0][1] : [];
+}
 for (let i = 0; i < 100; i++){
-  const got = reports.filter(r => r.kind === 'cam-dead');
-  if (got.length && got.length >= got[0].parts) break;
+  if (newestComplete().some(r => r.cams.some(c => c.k.startsWith('bulk')))) break;
   await new Promise(r => setTimeout(r, 100));
 }
-const parts = reports.filter(r => r.kind === 'cam-dead');
+const parts = newestComplete();
 check('a ledger too big for one message is split',
       parts.length > 1 && parts.every(r => r.parts === parts.length));
 check('every piece of it stays inside the listing limit',

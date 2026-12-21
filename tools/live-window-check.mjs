@@ -17,10 +17,17 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const from = src.indexOf('const DAYNAMES =');
-const start = src.indexOf('function isLiveNow(cam){');
+/* Match the name, not the whole signature. It was pinned to
+   `function isLiveNow(cam){` and the rendering thread gave the function a
+   second parameter, so this check spent a merge reporting that it could not
+   find a function sitting right there - a silent pass dressed as an error. */
+const start = src.search(/^function isLiveNow\s*\(/m);
 const end = src.indexOf('\n}\n', start) + 3;
 if (from < 0 || start < 0 || end < 3){
-  console.error('could not find isLiveNow in index.html'); process.exit(2);
+  console.error('could not find isLiveNow in index.html'
+    + (src.includes('isLiveNow') ? ' (the name is there, so the declaration has moved or changed shape)'
+                                 : ' (the name is not in the file at all)'));
+  process.exit(2);
 }
 const mod = 'let NOW = new Date();\nconst now = () => NOW;\n'
           + src.slice(from, end)

@@ -24,7 +24,8 @@ D = pathlib.Path(__file__).parent
 # matching: "barn", "Barra", "Bar Harbor", "Playa de La Barrosa", "beach club" and
 # "boxing club" are all places, not bars. Match whole words, and exempt the
 # compounds that name somewhere public.
-VENUE = re.compile(r'\b(bar|bars|club|pub|nightclub|cabaret|honky tonk|saloon|tavern)\b')
+VENUE = re.compile(r'\b(bar|bars|club|pub|nightclub|cabaret|honky tonk|saloon|tavern'
+                   r'|nightlife|red.light|go.?go)\b')
 NOT_A_VENUE = re.compile(r'beach club|yacht club|boxing club|bar harbor|golf club'
                          r'|surf club|country club|club med')
 
@@ -183,6 +184,20 @@ def check_content_rule(cams):
             out.append('%s [category %s, audio %s, sets %s]'
                        % (c['name'], c.get('category'), c.get('audio'),
                           bool((c.get('live_window') or {}).get('sets'))))
+            continue
+        # The Sukhumvit Soi 11 camera sat in the list for three months with
+        # "nightlife street" in its own name and `nightlife` and `bars` in its
+        # tags, and no check read either. A tag is weaker evidence than a name -
+        # a beach two streets from a bar gets tagged `bars` by whoever wrote it -
+        # so these are reported in brackets as something to look at rather than
+        # counted as a finding.
+        tags = ' '.join(str(t).lower() for t in (c.get('tags') or []))
+        if VENUE.search(tags) and not NOT_A_VENUE.search(tags) and not qualifies_as_stage(c):
+            out.append('(%s is tagged %s [category %s])'
+                       % (c['name'],
+                          ', '.join(t for t in (c.get('tags') or [])
+                                    if VENUE.search(str(t).lower())),
+                          c.get('category')))
     return out
 
 

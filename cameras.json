@@ -16984,7 +16984,7 @@
       "watch_url": "https://www.youtube.com/watch?v=EYs8y8gOwf0",
       "requires_login": false,
       "last_verified": "2026-09-18",
-      "notes": "Public operator stream. Current liveness, playback and composition checked from decoded live frames. Coordinates are approximate discovery-source positions; camera mounting point is not verified.",
+      "notes": "Public operator stream. Current liveness, playback and composition checked from decoded live frames. Coordinates are approximate discovery-source positions; camera mounting point is not verified. Sunset check on December 17, 2026. At 22:38 and 22:43 UTC the sun was near the centre over the Gulf, visible through spots on the glass. Viewing angles are estimates for the evening framing.",
       "timezone": "America/Chicago",
       "tags": [
         "panama city beach",
@@ -17002,7 +17002,9 @@
         "fl",
         "panama city beach from sharky's",
         "quality-3",
-        "score-3"
+        "score-3",
+        "sunset",
+        "golden hour"
       ],
       "curated_tags": [
         "panama city beach",
@@ -17020,7 +17022,9 @@
         "fl",
         "panama city beach from sharky's",
         "quality-3",
-        "score-3"
+        "score-3",
+        "sunset",
+        "golden hour"
       ],
       "scene_set": "expansion500",
       "in_sets": [
@@ -17080,7 +17084,12 @@
       },
       "audio": "unknown",
       "ads": "unknown",
-      "video_id": "EYs8y8gOwf0"
+      "video_id": "EYs8y8gOwf0",
+      "sunset_view": {
+        "heading": 245,
+        "fov": 54,
+        "early_minutes": 0
+      }
     },
     {
       "name": "Jacksonville State Angle Hall southwest quad",
@@ -18909,7 +18918,7 @@
       "watch_url": "https://www.youtube.com/watch?v=2jgXAQTOAlw",
       "requires_login": false,
       "last_verified": "2026-09-18",
-      "notes": "Public operator-published webcam. Current camera mount and view alignment need verification. Live video IDs may change on restart. ",
+      "notes": "Public operator-published webcam. Current camera mount and view alignment need verification. Live video IDs may change on restart. Sunset check on December 17, 2026. The camera moved from the beach at 22:33 UTC to the sun directly over the pier at 22:37. The sunset preset can change. Viewing angles are estimates for the evening framing.",
       "scene_set": "camera-expansion-2026-09-18",
       "pose": {
         "lat": 27.9784,
@@ -18943,9 +18952,16 @@
       "tags": [
         "beach",
         "pier",
-        "people"
+        "people",
+        "sunset",
+        "golden hour"
       ],
-      "ads": "unknown"
+      "ads": "unknown",
+      "sunset_view": {
+        "heading": 244,
+        "fov": 46,
+        "early_minutes": 0
+      }
     },
     {
       "name": "Edge Hotel rooftop infinity pool over Clearwater Pass",
@@ -27085,7 +27101,7 @@
       "watch_url": "https://www.youtube.com/watch?v=H67j7H-7QD0",
       "requires_login": false,
       "last_verified": "2026-09-19",
-      "notes": "EarthCam's Coney Island camera. Busiest in summer.",
+      "notes": "EarthCam's Coney Island camera. Busiest in summer. Sunset check on December 17, 2026. At 21:25 UTC the sun was low on the ocean near the Parachute Jump, on the right side of the frame. Viewing angles are estimates for the evening framing.",
       "timezone": "America/New_York",
       "tags": [
         "coney island",
@@ -27116,7 +27132,9 @@
         "outdoor",
         "vacation",
         "quality-4",
-        "score-4"
+        "score-4",
+        "sunset",
+        "golden hour"
       ],
       "curated_tags": [
         "coney island",
@@ -27140,7 +27158,9 @@
         "quality-4",
         "score-4",
         "united states",
-        "new york"
+        "new york",
+        "sunset",
+        "golden hour"
       ],
       "scene_set": "earthcam-2026-09-19",
       "in_sets": [
@@ -27201,7 +27221,12 @@
       },
       "audio": "unknown",
       "ads": "unknown",
-      "video_id": "H67j7H-7QD0"
+      "video_id": "H67j7H-7QD0",
+      "sunset_view": {
+        "heading": 216,
+        "fov": 64,
+        "early_minutes": 0
+      }
     },
     {
       "name": "Midtown and Central Park from SUMMIT One Vanderbilt",
@@ -30870,7 +30895,7 @@
       "watch_url": "https://www.youtube.com/watch?v=_ZXMjk5K0_s",
       "requires_login": false,
       "last_verified": "2026-09-18",
-      "notes": "Rated for the actual inspected view; original YouTube player preserves operator attribution. ",
+      "notes": "Rated for the actual inspected view; original YouTube player preserves operator attribution. Sunset check on December 17, 2026. At 22:13 and 22:17 UTC the sun was over the water. The evening ocean view can switch back to the pool. Viewing angles are estimates for the evening framing.",
       "timezone": "America/Aruba",
       "tags": [
         "eagle beach costa linda resort",
@@ -30890,7 +30915,9 @@
         "wave",
         "caribbean",
         "quality-4",
-        "score-4"
+        "score-4",
+        "sunset",
+        "golden hour"
       ],
       "curated_tags": [
         "eagle beach costa linda resort",
@@ -30910,7 +30937,9 @@
         "wave",
         "caribbean",
         "quality-4",
-        "score-4"
+        "score-4",
+        "sunset",
+        "golden hour"
       ],
       "scene_set": "expansion500",
       "in_sets": [
@@ -30979,7 +31008,12 @@
       },
       "audio": "unknown",
       "ads": "unknown",
-      "video_id": "_ZXMjk5K0_s"
+      "video_id": "_ZXMjk5K0_s",
+      "sunset_view": {
+        "heading": 247,
+        "fov": 55,
+        "early_minutes": 0
+      }
     },
     {
       "name": "Handelskade waterfront, Willemstad",
@@ -62897,7 +62931,7 @@
       "watch_url": "https://www.youtube.com/watch?v=4Zu64CmAjMo",
       "requires_login": false,
       "last_verified": "2026-09-17",
-      "notes": "Atlantic seaboard view down the Sea Point promenade with Lion's Head rising behind. The same unbroken broadcast since March 2023, which is strong evidence of a genuinely always-on feed.",
+      "notes": "Atlantic seaboard view down the Sea Point promenade with Lion's Head rising behind. The same unbroken broadcast since March 2023, which is strong evidence of a genuinely always-on feed. Sunset check on December 17, 2026. At 19:43 and 19:47 South African time the sun appeared right of centre over the Atlantic beside Lion's Head. Viewing angles are estimates for the evening framing.",
       "lat": -33.908,
       "lng": 18.396,
       "timezone": "Africa/Johannesburg",
@@ -62936,9 +62970,16 @@
         "lions head",
         "mountain",
         "quiet",
-        "always-on"
+        "always-on",
+        "sunset",
+        "golden hour"
       ],
-      "ads": "unknown"
+      "ads": "unknown",
+      "sunset_view": {
+        "heading": 234,
+        "fov": 68,
+        "early_minutes": 0
+      }
     },
     {
       "name": "Table Mountain from Bloubergstrand",
@@ -71211,8 +71252,8 @@
       "url": "https://www.youtube.com/embed/vk5BHoDxXf0?autoplay=1&mute=1",
       "watch_url": "https://www.youtube.com/watch?v=vk5BHoDxXf0",
       "requires_login": false,
-      "last_verified": "2026-11-30",
-      "notes": "Highest viewer count of the Korean cams today. Bridges, riverside road and the Seoul Moon balloon. Re-verified 2026-11-30: same id still live and embeddable. The channel (RIVERWORKER) tags it LOFI but its description states this is a real camera, not CCTV, AI or pre-recorded.",
+      "last_verified": "2026-09-17",
+      "notes": "Highest viewer count of the Korean cams today. Bridges, riverside road and the Seoul Moon balloon.",
       "scene_set": "philippines-italy-south-korea",
       "pose": {
         "lat": 37.528,
@@ -71232,12 +71273,11 @@
       ],
       "check": {
         "verdict": "live",
-        "checked": "2026-11-30",
+        "checked": "2026-09-17",
         "reason": "live now, streaming since 2026-04-13",
-        "method": "metadata",
-        "embed": "metadata-ok",
-        "embed_reason": "Embed page returned the stream title, so the stream is embeddable.",
-        "in_app_playback_verified": false
+        "method": "youtube watch page metadata (isLiveBroadcast / startDate / endDate)",
+        "embed": "ok",
+        "embed_reason": "embed page returns the video title, plays without login"
       },
       "audio": "unknown",
       "audio_basis": "not established by listening; plays when sound is on, Shift+M silences it if it turns out to be music",
@@ -75382,10 +75422,10 @@
       "category": "harbour",
       "provider": "Auckland Viaduct View",
       "kind": "youtube",
-      "url": "https://www.youtube.com/embed/nLCMw_Fh0u0?autoplay=1&mute=1",
+      "url": "https://www.youtube.com/embed/wVtzYZkjQS8?autoplay=1&mute=1",
       "watch_url": "https://aucklandviaductview.co.nz/",
       "requires_login": false,
-      "last_verified": "2026-09-18",
+      "last_verified": "2026-12-18",
       "notes": "Score reflects observed nighttime view. Respect operator branding. ",
       "timezone": "Pacific/Auckland",
       "tags": [
@@ -75463,13 +75503,11 @@
         "visual_inspected": true
       },
       "validation": {
-        "checked_at": "2026-09-18T15:20:00Z",
+        "checked_at": "2026-12-18T02:03:33Z",
         "is_live": true,
         "playable": true,
-        "method": "Actual browser playback with advancing player clock and public iframe embed.",
-        "resolution": "1920x1080",
-        "motion_observed": true,
-        "limitations": "Brief night sample only; activity varies. No claim of continuous frequent action."
+        "method": "Muted embedded player on the replacement broadcast. Live picture advanced 48 seconds with a moving boat and wake near the marina.",
+        "motion_observed": true
       },
       "provenance": {
         "research_file": "oceania.json",
@@ -75480,14 +75518,14 @@
       },
       "check": {
         "verdict": "live",
-        "checked": "2026-09-18T15:20:00Z",
-        "method": "Actual browser playback with advancing player clock and public iframe embed.",
+        "checked": "2026-12-18T02:03:33Z",
+        "method": "Muted embedded player on the replacement broadcast. Live picture advanced 48 seconds with a moving boat and wake near the marina.",
         "embed": "verified",
         "embed_reason": "Positive source playback evidence; see validation."
       },
       "audio": "unknown",
       "ads": "unknown",
-      "video_id": "nLCMw_Fh0u0"
+      "video_id": "wVtzYZkjQS8"
     },
     {
       "name": "Lyall Bay, Wellington",
@@ -82506,6 +82544,1657 @@
       "video_id": "dyX57HKeckg"
     },
     {
+      "name": "Ixtapa beach at Playa Poniente",
+      "location": "Ixtapa, Guerrero",
+      "country": "Mexico",
+      "category": "beach",
+      "provider": "Webcams de México / Canal 11",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/Xz7WNFEWdCY?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=Xz7WNFEWdCY",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Good evening color. The sun may fall outside the frame.",
+      "timezone": "America/Mexico_City",
+      "tags": [
+        "outdoor",
+        "mexico",
+        "zihuatanejo",
+        "pacific",
+        "ocean",
+        "coast",
+        "beachgoers",
+        "waves",
+        "surf",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "ixtapa",
+        "guerrero",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "mexico",
+        "zihuatanejo",
+        "pacific",
+        "ocean",
+        "coast",
+        "beachgoers",
+        "waves",
+        "surf",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "ixtapa",
+        "guerrero",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 17.6593,
+        "lng": -101.6027,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site of the Holiday Inn Resort Ixtapa identified in the camera overlay.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Waves broke along a busy arc of sand as people crossed the wet beach. The evening sky brightened at the right edge over the ocean, with no clear solar disk.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:48Z",
+        "source_url": "https://www.youtube.com/watch?v=Xz7WNFEWdCY",
+        "samples": "Live night surf, plus evening frames from the same stream at 2026-12-18 00:08:56 and 00:09:11 UTC."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 7.17
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://webcamsdemexico.com/webcam/ixtapa-playa-poniente/",
+          "coordinate_source": "https://mapcarta.com/N5335569239",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "Xz7WNFEWdCY",
+      "attribution_url": "https://www.youtube.com/watch?v=Xz7WNFEWdCY",
+      "attribution_text": "Webcams de México / Canal 11"
+    },
+    {
+      "name": "Maho Bay from the hills of St. John",
+      "location": "Maho Bay, St. John",
+      "country": "U.S. Virgin Islands",
+      "category": "coast",
+      "provider": "St. John USVI",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/5ioOZfE7ENs?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "The sun reached the ridge about 34 minutes before sea-level sunset in December. The estimated horizontal view uses the sun’s position on the left of frame. The ridge correction is seasonal.",
+      "timezone": "America/St_Thomas",
+      "tags": [
+        "outdoor",
+        "caribbean",
+        "usvi",
+        "st john",
+        "island",
+        "sailboats",
+        "anchorage",
+        "bay",
+        "ocean",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "u.s. virgin islands",
+        "maho bay",
+        "st. john",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "caribbean",
+        "usvi",
+        "st john",
+        "island",
+        "sailboats",
+        "anchorage",
+        "bay",
+        "ocean",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "u.s. virgin islands",
+        "maho bay",
+        "st. john",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 18.357,
+        "lng": -64.748,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Maho Bay Beach as an approximate anchor for the elevated camera at The Maho Bay House.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "A forested ridge frames sailboats and distant islands. The sun slipped behind the left ridge and the boats shifted across the water between samples. Very dark overnight.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:53:38Z",
+        "source_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+        "samples": "Live at night, plus 2026-12-17 21:11 and 21:27 UTC on the same stream. Times follow player ingestion because the on-screen clock appeared an hour behind local island time."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 6.79
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+          "coordinate_source": "https://mapcarta.com/21937922",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "5ioOZfE7ENs",
+      "attribution_url": "https://www.youtube.com/watch?v=5ioOZfE7ENs",
+      "attribution_text": "St. John USVI",
+      "sunset_view": {
+        "heading": 271,
+        "fov": 78,
+        "early_minutes": 34
+      }
+    },
+    {
+      "name": "Ponta do Sol beach and waterfront",
+      "location": "Ponta do Sol, Madeira",
+      "country": "Portugal",
+      "category": "waterfront",
+      "provider": "Portal Netmadeira",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/BuL1tgahkXM?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=BuL1tgahkXM",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "A village and cove view with a narrow strip of ocean horizon on the left.",
+      "timezone": "Atlantic/Madeira",
+      "tags": [
+        "outdoor",
+        "island",
+        "atlantic",
+        "ocean",
+        "coast",
+        "beach",
+        "waves",
+        "cliffs",
+        "promenade",
+        "village",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "portugal",
+        "ponta do sol",
+        "madeira",
+        "waterfront"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "island",
+        "atlantic",
+        "ocean",
+        "coast",
+        "beach",
+        "waves",
+        "cliffs",
+        "promenade",
+        "village",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "portugal",
+        "ponta do sol",
+        "madeira",
+        "waterfront"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 32.679,
+        "lng": -17.105,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate location of Ponta do Sol municipal beach below the village.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "The surf retreated over dark pebbles and figures moved on a court beside the waterfront. Bright village buildings stand below a steep headland. The night view has some streetlight glare.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:55:49Z",
+        "source_url": "https://www.youtube.com/watch?v=BuL1tgahkXM",
+        "samples": "Live night view, plus 2026-12-17 17:50:09 and 17:50:13 UTC on the same stream."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:55:32Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 8.21
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.netmadeira.com/webcams-madeira/ponta-do-sol",
+          "coordinate_source": "https://bandeiraazul.abaae.pt/plataforma/index.php?id=420&p=beaches&s=beach",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:55:32Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "BuL1tgahkXM",
+      "attribution_url": "https://www.youtube.com/watch?v=BuL1tgahkXM",
+      "attribution_text": "Portal Netmadeira"
+    },
+    {
+      "name": "Rhodes Town seafront at the aquarium gardens",
+      "location": "Rhodes Town, Rhodes, Dodecanese",
+      "country": "Greece",
+      "category": "waterfront",
+      "provider": "DHMOS RODOY",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/5bd5kn_Anz0?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=5bd5kn_Anz0",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Seasonal sunset view. The December sun was about three quarters across the frame at 14:40 UTC and disappeared near 14:50. Direction and usable field are estimates from this track. The summer sun sets farther north.",
+      "timezone": "Europe/Athens",
+      "tags": [
+        "outdoor",
+        "rhodos",
+        "rodos",
+        "aegean",
+        "island",
+        "sea",
+        "beach",
+        "promenade",
+        "park",
+        "walkers",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "rhodes town",
+        "rhodes",
+        "dodecanese",
+        "waterfront"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "rhodos",
+        "rodos",
+        "aegean",
+        "island",
+        "sea",
+        "beach",
+        "promenade",
+        "park",
+        "walkers",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "rhodes town",
+        "rhodes",
+        "dodecanese",
+        "waterfront"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 36.457,
+        "lng": 28.2207,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Northern tip of Rhodes Town by the aquarium gardens. Approximate park location inferred from both municipal views of the same paths.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "People walked through the garden toward the foreground as the sun dropped behind the headland on the right. Good detail in the surf and promenade, with strong glare from the setting sun and streetlights.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:10Z",
+        "source_url": "https://www.youtube.com/watch?v=5bd5kn_Anz0",
+        "samples": "Live municipal camera 2, plus 2026-12-17 at 14:00, 14:40 and 14:50 UTC, including consecutive frames of pedestrians near dusk."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 8.09
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/operators/dhmos-rodoy/",
+          "coordinate_source": "https://mapcarta.com/W156945097",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "5bd5kn_Anz0",
+      "attribution_url": "https://www.youtube.com/watch?v=5bd5kn_Anz0",
+      "attribution_text": "DHMOS RODOY",
+      "sunset_view": {
+        "heading": 213,
+        "fov": 84,
+        "early_minutes": 4
+      }
+    },
+    {
+      "name": "Taling Ngam palms at the Purple Frog",
+      "location": "Taling Ngam, Koh Samui, Surat Thani",
+      "country": "Thailand",
+      "category": "beach",
+      "provider": "Island Eyes",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/OjMfFTmRAls?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=OjMfFTmRAls",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "The publisher identifies this as Sunset Beach. The broad westward view is estimated from the coast and visible horizon. No sunset was sampled here.",
+      "timezone": "Asia/Bangkok",
+      "tags": [
+        "outdoor",
+        "thailand",
+        "ko samui",
+        "samui",
+        "gulf of thailand",
+        "island",
+        "sea",
+        "palm trees",
+        "palms",
+        "waves",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "taling ngam",
+        "koh samui",
+        "surat thani",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "thailand",
+        "ko samui",
+        "samui",
+        "gulf of thailand",
+        "island",
+        "sea",
+        "palm trees",
+        "palms",
+        "waves",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "taling ngam",
+        "koh samui",
+        "surat thani",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 9.455,
+        "lng": 99.9351,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate Purple Frog beachfront café location on the west coast of Koh Samui.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Palm trunks frame a wide sea horizon and distant islets. Ripples rolled onto the sand and the foam line changed between live frames.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:53:38Z",
+        "source_url": "https://www.youtube.com/watch?v=OjMfFTmRAls",
+        "samples": "Morning live playback, approximately 08:53 local time. The sea, palm trees and beach were in view."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 6.76
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/webcam/beach-palms-at-the-purple-frog",
+          "coordinate_source": "https://www.myguidekohsamui.com/nightlife/purple-frog",
+          "orientation_source": "https://www.theheadlandsamui.com/blog-Taling-Ngam-Beach-Koh-Samui.php",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:23Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "OjMfFTmRAls",
+      "attribution_url": "https://www.youtube.com/watch?v=OjMfFTmRAls",
+      "attribution_text": "Island Eyes",
+      "sunset_view": {
+        "heading": 270,
+        "fov": 76,
+        "early_minutes": 0
+      }
+    },
+    {
+      "name": "Thassos harbor and ferries from Hotel Angelica",
+      "location": "Limenas, Thassos",
+      "country": "Greece",
+      "category": "harbor",
+      "provider": "Hotel Angelica Thassos",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/Zksbxgm6VHA?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=Zksbxgm6VHA",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Moving camera with several harbor views. Best in daylight.",
+      "timezone": "Europe/Athens",
+      "tags": [
+        "outdoor",
+        "thasos",
+        "limenas thasou",
+        "aegean",
+        "island",
+        "sea",
+        "harbour",
+        "old port",
+        "ferries",
+        "boats",
+        "waterfront",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "limenas",
+        "thassos",
+        "harbor"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "thasos",
+        "limenas thasou",
+        "aegean",
+        "island",
+        "sea",
+        "harbour",
+        "old port",
+        "ferries",
+        "boats",
+        "waterfront",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "greece",
+        "limenas",
+        "thassos",
+        "harbor"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 40.7806,
+        "lng": 24.7108,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate waterfront location of Hotel Angelica in Limenas.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Reflections moved below sunlit buildings as a car traveled along the quay. The camera also pans across the ferry docks and mountains. Bright foreground lights dominate at night.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:10Z",
+        "source_url": "https://www.youtube.com/watch?v=Zksbxgm6VHA",
+        "samples": "Live overnight view, plus 2026-12-17 14:00, 14:40 and 14:50 UTC. The quay traffic was visible in successive 14:00 frames."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 8.11
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/operators/hotel-angelica-thassos/",
+          "coordinate_source": "https://www.travelmyth.co.uk/Limenas-Thasou/Hotels/Angelica-Hotel_tmid196187",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:53:47Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "Zksbxgm6VHA",
+      "attribution_url": "https://www.youtube.com/watch?v=Zksbxgm6VHA",
+      "attribution_text": "Hotel Angelica Thassos"
+    },
+    {
+      "name": "Kallithea coast from Rodos Palladium",
+      "location": "Faliraki, Rhodes, Dodecanese",
+      "country": "Greece",
+      "category": "beach",
+      "provider": "Rodos Palladium Leisure & Wellness",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/kpyEOpLmXUk?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=kpyEOpLmXUk",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Best in daylight. This is the resort beach, separate from the municipal park in Rhodes Town.",
+      "timezone": "Europe/Athens",
+      "tags": [
+        "outdoor",
+        "rodos",
+        "rhodos",
+        "kallithea",
+        "island",
+        "mediterranean",
+        "coast",
+        "sea",
+        "waves",
+        "palm trees",
+        "resort",
+        "quality-3",
+        "score-3",
+        "greece",
+        "faliraki",
+        "rhodes",
+        "dodecanese",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "rodos",
+        "rhodos",
+        "kallithea",
+        "island",
+        "mediterranean",
+        "coast",
+        "sea",
+        "waves",
+        "palm trees",
+        "resort",
+        "quality-3",
+        "score-3",
+        "greece",
+        "faliraki",
+        "rhodes",
+        "dodecanese",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 36.3687,
+        "lng": 28.2208,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate beachfront hotel location north of Faliraki.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 3,
+      "quality_reason": "A thin surf line shifted between shots of clear blue water and sand while the camera panned across the beachfront. The live overnight view was almost black.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T01:54:48Z",
+        "source_url": "https://www.youtube.com/watch?v=kpyEOpLmXUk",
+        "samples": "Live nighttime and 2026-12-17 daytime stream samples with the camera clock at 14:43:33 and 14:43:48 local."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 7.11
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset and coastal survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/operators/rodos-palladium-leisure-wellness/",
+          "coordinate_source": "https://mapcarta.com/W169150060",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T01:54:19Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "kpyEOpLmXUk",
+      "attribution_url": "https://www.youtube.com/watch?v=kpyEOpLmXUk",
+      "attribution_text": "Rodos Palladium Leisure & Wellness"
+    },
+    {
+      "name": "Cozumel cove at Presidente InterContinental",
+      "location": "Cozumel, Quintana Roo, Mexico",
+      "country": "Mexico",
+      "category": "beach",
+      "provider": "Webcams de México TV / Canal 7",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/lTwfmHr_QdQ?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=lTwfmHr_QdQ",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated westward view across the channel. Clouds obscured the solar disk during the evening check.",
+      "timezone": "America/Cancun",
+      "tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "cove",
+        "beach",
+        "caribbean",
+        "sea",
+        "island",
+        "resort",
+        "jetty",
+        "palapas",
+        "quality-4",
+        "score-4",
+        "mexico",
+        "cozumel",
+        "quintana roo"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "cove",
+        "beach",
+        "caribbean",
+        "sea",
+        "island",
+        "resort",
+        "jetty",
+        "palapas",
+        "quality-4",
+        "score-4",
+        "mexico",
+        "cozumel",
+        "quintana roo"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 20.46444,
+        "lng": -86.98222,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site from the operator or webcam listing. Camera mount unverified.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "A sheltered beach, palapas and jetties frame an open view across the channel.",
+      "quality_evidence": {
+        "visual_inspected": true,
+        "motion_observed": true,
+        "method": "sampled_frames",
+        "checked_at": "2026-12-18T02:22:38.776Z",
+        "source_url": "https://www.youtube.com/watch?v=lTwfmHr_QdQ",
+        "samples": "A squall moved over the cove and waves changed. Grey rain at 22:48 UTC gave way to warm light left of centre at 23:03 on December 17."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "checked_at": "2026-12-18T02:22:38.776Z",
+        "observed_time_advance_seconds": 11.64
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://seetheview.com/cam/1030/cozumel-quintana-roo-live-presidente-intercontinental-resort-spa",
+          "coordinate_source": "https://seetheview.com/cam/1030/cozumel-quintana-roo-live-presidente-intercontinental-resort-spa"
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:22:38.776Z",
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "lTwfmHr_QdQ",
+      "attribution_url": "https://www.youtube.com/watch?v=lTwfmHr_QdQ",
+      "attribution_text": "Webcams de México TV / Canal 7",
+      "sunset_view": {
+        "heading": 264,
+        "fov": 72,
+        "early_minutes": 0
+      }
+    },
+    {
+      "name": "Jiangong Islet tidal causeway",
+      "location": "Jincheng, Kinmen, Taiwan",
+      "country": "Taiwan",
+      "category": "coast",
+      "provider": "樂遊金門",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/uh_yNAE01w8?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=uh_yNAE01w8",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated westward sector over the islet, limited to sunsets near due west. The operator also publishes a sunset sequence at https://www.youtube.com/watch?v=UT1se1Y0xp0. The live check was in daylight.",
+      "timezone": "Asia/Taipei",
+      "tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "tidal",
+        "island",
+        "islet",
+        "causeway",
+        "sea",
+        "walking",
+        "people",
+        "kinmen",
+        "low tide",
+        "quality-4",
+        "score-4",
+        "taiwan",
+        "jincheng",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "tidal",
+        "island",
+        "islet",
+        "causeway",
+        "sea",
+        "walking",
+        "people",
+        "kinmen",
+        "low tide",
+        "quality-4",
+        "score-4",
+        "taiwan",
+        "jincheng",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 24.42744,
+        "lng": 118.30008,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site from the operator or webcam listing. Camera mount unverified.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "A stone path crosses the tidal flats toward a small island and a low ridge on the horizon.",
+      "quality_evidence": {
+        "visual_inspected": true,
+        "motion_observed": true,
+        "method": "sampled_frames",
+        "checked_at": "2026-12-18T02:23:47.192Z",
+        "source_url": "https://www.youtube.com/watch?v=uh_yNAE01w8",
+        "samples": "Groups changed positions along the causeway between live samples."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "checked_at": "2026-12-18T02:23:47.192Z",
+        "observed_time_advance_seconds": 31.31
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.kinmen.travel/en/live-camera/3",
+          "coordinate_source": "https://www.kinmen.travel/en/live-camera/3"
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:23:47.192Z",
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "uh_yNAE01w8",
+      "attribution_url": "https://www.youtube.com/watch?v=uh_yNAE01w8",
+      "attribution_text": "樂遊金門",
+      "sunset_view": {
+        "heading": 272,
+        "fov": 46,
+        "early_minutes": 5
+      }
+    },
+    {
+      "name": "Kaʻanapali Shores above the surf",
+      "location": "Kaanapali, Maui, Hawaii, USA",
+      "country": "United States",
+      "category": "beach",
+      "provider": "Newberry Technologies",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/UQi7qfK-r5c?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=UQi7qfK-r5c",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated west-southwest view from solar bearings and the reflection track. Around the December sunset bearing of 245 degrees, the distant island rises about 1.5 degrees above the waterline. Allow about seven minutes for the sun to drop behind it. The 12-hour playback window did not include a sunset.",
+      "timezone": "Pacific/Honolulu",
+      "tags": [
+        "outdoor",
+        "hawaii",
+        "hi",
+        "maui",
+        "west maui",
+        "kaanapali",
+        "ka'anapali",
+        "kaanapali shores",
+        "honokowai",
+        "lanai",
+        "pacific",
+        "ocean",
+        "sea",
+        "island",
+        "waves",
+        "surf",
+        "beachgoers",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "united states",
+        "usa",
+        "beach"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "hawaii",
+        "hi",
+        "maui",
+        "west maui",
+        "kaanapali",
+        "ka'anapali",
+        "kaanapali shores",
+        "honokowai",
+        "lanai",
+        "pacific",
+        "ocean",
+        "sea",
+        "island",
+        "waves",
+        "surf",
+        "beachgoers",
+        "sunset",
+        "golden hour",
+        "quality-4",
+        "score-4",
+        "united states",
+        "usa",
+        "beach"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 20.9476,
+        "lng": -156.6901,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate rooftop camera site at Kaʻanapali Shores on the west coast of Maui.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Waves rolled across the reef and walkers moved along the beach below. Late afternoon light traced a bright path from Lānaʻi toward the shore. The horizon sits high in the frame.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T02:19:29Z",
+        "source_url": "https://www.youtube.com/watch?v=UQi7qfK-r5c",
+        "samples": "Two live checks around 02:17 and 02:19 UTC. The sun’s reflection moved from about 20% across the image at 01:00 to 27% at 01:20 and 42% at 02:19 UTC on December 18. The same view at 23:10 UTC on December 17 showed the island ridge clearly."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T02:19:14Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 10.08
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/webcam/kaanapali-shores-ocean-view",
+          "coordinate_source": "https://livecammap.com/en/cam/napili-honokowai-ka-anapali-shores-roof-cam-live",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:19:14Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "UQi7qfK-r5c",
+      "attribution_url": "https://www.youtube.com/watch?v=UQi7qfK-r5c",
+      "attribution_text": "Newberry Technologies",
+      "sunset_view": {
+        "heading": 241,
+        "fov": 56,
+        "early_minutes": 7
+      }
+    },
+    {
+      "name": "Kohanaiki palms on the Kona coast",
+      "location": "Kailua-Kona, Hawaii Island, Hawaii, USA",
+      "country": "United States",
+      "category": "coast",
+      "provider": "Kohanaiki Hawaii",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/Sb6v9lXIDjc?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=Sb6v9lXIDjc",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated west-southwest view from solar bearings and the reflection track. The December sunset bearing of about 245 degrees falls near the middle of the image. Palm trunks or clouds can interrupt the view. The 12-hour playback window did not include a sunset.",
+      "timezone": "Pacific/Honolulu",
+      "tags": [
+        "outdoor",
+        "hawaii",
+        "hi",
+        "hawaii island",
+        "big island",
+        "kona",
+        "kohanaiki",
+        "pacific",
+        "ocean",
+        "sea",
+        "sunset",
+        "golden hour",
+        "palms",
+        "palm trees",
+        "golf course",
+        "island",
+        "quality-4",
+        "score-4",
+        "united states",
+        "kailua-kona",
+        "usa",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "hawaii",
+        "hi",
+        "hawaii island",
+        "big island",
+        "kona",
+        "kohanaiki",
+        "pacific",
+        "ocean",
+        "sea",
+        "sunset",
+        "golden hour",
+        "palms",
+        "palm trees",
+        "golf course",
+        "island",
+        "quality-4",
+        "score-4",
+        "united states",
+        "kailua-kona",
+        "usa",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 19.694,
+        "lng": -156.0407,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate Kohanaiki golf course location on the Kona coast, based on the webcam listing and course map.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "Tall palms frame the Pacific beyond a golf green. Sparkles shifted on the waves in the live view. Small birds moved across the grass in successive earlier frames.",
+      "quality_evidence": {
+        "method": "sampled_frames",
+        "visual_inspected": true,
+        "motion_observed": true,
+        "checked_at": "2026-12-18T02:19:29Z",
+        "source_url": "https://www.youtube.com/watch?v=Sb6v9lXIDjc",
+        "samples": "Two live checks around 02:16 and 02:19 UTC. In the same stream on December 18 UTC the reflection moved from about 11% across the view at 01:00 to 24% at 01:40 and 36% at 02:19. The camera held its framing."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "checked_at": "2026-12-18T02:19:14Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "observed_time_advance_seconds": 10.39
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://www.geowebcams.com/en/webcam/kohanaiki-golf-course-ocean-view",
+          "coordinate_source": "https://mapcarta.com/W193047498",
+          "terms": "Public playback through the YouTube embedded player only. No media redistribution rights assumed."
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:19:14Z",
+        "method": "Muted YouTube player on the Roundtrip embed check page. Matching video ID, isLive, at live head, PLAYING and advancing media clock.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "Sb6v9lXIDjc",
+      "attribution_url": "https://www.youtube.com/watch?v=Sb6v9lXIDjc",
+      "attribution_text": "Kohanaiki Hawaii",
+      "sunset_view": {
+        "heading": 244,
+        "fov": 48,
+        "early_minutes": 0
+      }
+    },
+    {
+      "name": "Nagura Bay from Murikabushi",
+      "location": "Ishigaki, Okinawa, Japan",
+      "country": "Japan",
+      "category": "coast",
+      "provider": "エーマ石垣島　ホテルズ",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/E7nXbOUBBZc?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=E7nXbOUBBZc",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated westward sector over Nagura Bay. Daytime playback showed an open horizon. A setting sun was not observed.",
+      "timezone": "Asia/Tokyo",
+      "tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "bay",
+        "beach",
+        "sea",
+        "island",
+        "yaeyama",
+        "east china sea",
+        "ishigaki island",
+        "quality-4",
+        "score-4",
+        "japan",
+        "ishigaki",
+        "okinawa",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "bay",
+        "beach",
+        "sea",
+        "island",
+        "yaeyama",
+        "east china sea",
+        "ishigaki island",
+        "quality-4",
+        "score-4",
+        "japan",
+        "ishigaki",
+        "okinawa",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 24.41506,
+        "lng": 124.13531,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site from the operator or webcam listing. Camera mount unverified.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "A broad horizon above shallow water, with a sandy beach and trees along the right shore.",
+      "quality_evidence": {
+        "visual_inspected": true,
+        "motion_observed": true,
+        "method": "sampled_frames",
+        "checked_at": "2026-12-18T02:23:47.187Z",
+        "source_url": "https://www.youtube.com/watch?v=E7nXbOUBBZc",
+        "samples": "Cloud shadows shifted over the rippled shallows in the rooftop view. Framing varied slightly."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "checked_at": "2026-12-18T02:23:47.187Z",
+        "observed_time_advance_seconds": 31.27
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://livecam.asia/okinawa/ishigaki/ema-ishigakijima-murikabushi-nagurawan.html",
+          "coordinate_source": "https://www.geowebcams.com/en/webcam/nagura-bay-ishigaki"
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:23:47.187Z",
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "E7nXbOUBBZc",
+      "attribution_url": "https://www.youtube.com/watch?v=E7nXbOUBBZc",
+      "attribution_text": "エーマ石垣島　ホテルズ",
+      "sunset_view": {
+        "heading": 261,
+        "fov": 74,
+        "early_minutes": 0
+      }
+    },
+    {
+      "name": "San Carlos marina below Tetakawi",
+      "location": "San Carlos, Sonora, Mexico",
+      "country": "Mexico",
+      "category": "harbor",
+      "provider": "Webcams de México TV / Canal 8",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/SGLQsmQ-smY?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=SGLQsmQ-smY",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated sunset sector for the marina preset. The ridge cut off the sun about 23 minutes before the sea-level sunset in December.",
+      "timezone": "America/Hermosillo",
+      "tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "marina",
+        "boats",
+        "sailboats",
+        "mountain",
+        "twin peaks",
+        "sea of cortez",
+        "marinaterra",
+        "quality-4",
+        "score-4",
+        "mexico",
+        "san carlos",
+        "sonora",
+        "harbor"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "marina",
+        "boats",
+        "sailboats",
+        "mountain",
+        "twin peaks",
+        "sea of cortez",
+        "marinaterra",
+        "quality-4",
+        "score-4",
+        "mexico",
+        "san carlos",
+        "sonora",
+        "harbor"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 27.94837,
+        "lng": -111.053,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site from the operator or webcam listing. Camera mount unverified.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 4,
+      "quality_reason": "The marina fills the foreground below twin peaks. Cars moved near the slips as the sun dropped into a notch in the ridge.",
+      "quality_evidence": {
+        "visual_inspected": true,
+        "motion_observed": true,
+        "method": "sampled_frames",
+        "checked_at": "2026-12-18T02:23:47.173Z",
+        "source_url": "https://www.youtube.com/watch?v=SGLQsmQ-smY",
+        "samples": "At 00:02 and 00:06 UTC on December 18 the sun was visible just left of the peaks. By 00:11 the ridge hid it. The camera tilted between the marina and peaks."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "checked_at": "2026-12-18T02:23:47.173Z",
+        "observed_time_advance_seconds": 3.28
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://marinaterra.com/",
+          "coordinate_source": "https://mapcarta.com/W224302058"
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:23:47.173Z",
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "SGLQsmQ-smY",
+      "attribution_url": "https://www.youtube.com/watch?v=SGLQsmQ-smY",
+      "attribution_text": "Webcams de México TV / Canal 8",
+      "sunset_view": {
+        "heading": 256,
+        "fov": 64,
+        "early_minutes": 23
+      }
+    },
+    {
+      "name": "Avenida Perú seawall on the Pacific",
+      "location": "Viña del Mar, Valparaíso, Chile",
+      "country": "Chile",
+      "category": "coast",
+      "provider": "Marejadas UV",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/e-odqwX3m90?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=e-odqwX3m90",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated sunset sector from the evening reflection. Allow a few minutes for the headland. No clear disk in these samples.",
+      "timezone": "America/Santiago",
+      "tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "seawall",
+        "ocean",
+        "sea",
+        "pacific",
+        "waves",
+        "surf",
+        "traffic",
+        "avenida peru",
+        "vina del mar",
+        "quality-3",
+        "score-3",
+        "chile",
+        "viña del mar",
+        "valparaíso",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "seawall",
+        "ocean",
+        "sea",
+        "pacific",
+        "waves",
+        "surf",
+        "traffic",
+        "avenida peru",
+        "vina del mar",
+        "quality-3",
+        "score-3",
+        "chile",
+        "viña del mar",
+        "valparaíso",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": -33.016,
+        "lng": -71.563,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site from the operator or webcam listing. Camera mount unverified.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 3,
+      "quality_reason": "Wide-angle view of waves breaking along the seawall. Only a narrow band of sky is visible.",
+      "quality_evidence": {
+        "visual_inspected": true,
+        "motion_observed": true,
+        "method": "sampled_frames",
+        "checked_at": "2026-12-18T02:21:51.875Z",
+        "source_url": "https://www.youtube.com/watch?v=e-odqwX3m90",
+        "samples": "Cars and waves moved in the 23:42 and 23:50 UTC views on December 17. Warm sky reflected in the Pacific beside the headland."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "checked_at": "2026-12-18T02:21:51.875Z",
+        "observed_time_advance_seconds": 8.46
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://marejadas.uv.cl/",
+          "coordinate_source": "https://es.worldcam.eu/webcams/south-america/chile/28274-vina-del-mar-av-peru"
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:21:51.875Z",
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "e-odqwX3m90",
+      "attribution_url": "https://www.youtube.com/watch?v=e-odqwX3m90",
+      "attribution_text": "Marejadas UV",
+      "sunset_view": {
+        "heading": 255,
+        "fov": 65,
+        "early_minutes": 4
+      }
+    },
+    {
+      "name": "Sunabe seawall and reef",
+      "location": "Chatan, Okinawa, Japan",
+      "country": "Japan",
+      "category": "coast",
+      "provider": "アオカワダイビングサービス",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/embed/ONrz50rufHg?autoplay=1&mute=1",
+      "watch_url": "https://www.youtube.com/watch?v=ONrz50rufHg",
+      "requires_login": false,
+      "last_verified": "2026-12-18",
+      "notes": "Estimated viewing sector over the East China Sea from the west coast. Daylight checks only.",
+      "timezone": "Asia/Tokyo",
+      "tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "seawall",
+        "reef",
+        "waves",
+        "surf",
+        "sea",
+        "island",
+        "east china sea",
+        "sunabe",
+        "quality-3",
+        "score-3",
+        "japan",
+        "chatan",
+        "okinawa",
+        "coast"
+      ],
+      "curated_tags": [
+        "outdoor",
+        "sunset",
+        "golden hour",
+        "seawall",
+        "reef",
+        "waves",
+        "surf",
+        "sea",
+        "island",
+        "east china sea",
+        "sunabe",
+        "quality-3",
+        "score-3",
+        "japan",
+        "chatan",
+        "okinawa",
+        "coast"
+      ],
+      "scene_set": "expansion500",
+      "in_sets": [
+        "expansion500"
+      ],
+      "pose": {
+        "lat": 26.3289,
+        "lng": 127.7441,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "Approximate site from the operator or webcam listing. Camera mount unverified.",
+        "position_kind": "approximate-site"
+      },
+      "quality_score": 3,
+      "quality_reason": "Wide reef and open sea horizon. Haze softened the picture, with wires and a rail near the edge.",
+      "quality_evidence": {
+        "visual_inspected": true,
+        "motion_observed": true,
+        "method": "sampled_frames",
+        "checked_at": "2026-12-18T02:23:47.190Z",
+        "source_url": "https://www.youtube.com/watch?v=ONrz50rufHg",
+        "samples": "Waves broke in different places on the reef on successive live checks under grey skies."
+      },
+      "validation": {
+        "is_live": true,
+        "playable": true,
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "checked_at": "2026-12-18T02:23:47.190Z",
+        "observed_time_advance_seconds": 31.36
+      },
+      "provenance": {
+        "research_file": "Roundtrip sunset survey 2026-12-18",
+        "source": {
+          "source_url": "https://livenowjp.com/en/camera/chatan-sunabe-aokawa/",
+          "coordinate_source": "https://livenowjp.com/en/camera/chatan-sunabe-aokawa/"
+        }
+      },
+      "check": {
+        "verdict": "live",
+        "checked": "2026-12-18T02:23:47.190Z",
+        "method": "Muted YouTube embed matched the requested video ID, reported live and PLAYING, and advanced.",
+        "embed": "verified",
+        "embed_reason": "Positive source playback evidence; see validation."
+      },
+      "audio": "unknown",
+      "ads": "unknown",
+      "video_id": "ONrz50rufHg",
+      "attribution_url": "https://www.youtube.com/watch?v=ONrz50rufHg",
+      "attribution_text": "アオカワダイビングサービス",
+      "sunset_view": {
+        "heading": 264,
+        "fov": 64,
+        "early_minutes": 0
+      }
+    },
+    {
       "name": "Mt. Moiwa summit over Sapporo",
       "location": "Mount Moiwa summit, Minami-ku, Sapporo, Hokkaido, Japan",
       "country": "Japan",
@@ -87170,8 +88859,7 @@
         "score-4",
         "busy",
         "night lights"
-      ],
-      "last_attempt": "Attempted 2026-11-30. The giant-flag-and-Nichupte framing appears to be off the air, not merely re-ided: a live-filtered search for it returned zero results. The operator's only live Cancun stream is a Punta Cancun panorama from the Krystal hotel, which has been added as its own camera (NeHO46kDJ20) rather than pinned here, because the framing is different. Webcams de Mexico spreads its streams over at least eight channels, so a /live probe is unreliable for them."
+      ]
     },
     {
       "name": "Playa Langosta swimmers and boat pier",
@@ -87969,6 +89657,36 @@
       ]
     },
     {
+      "name": "Bryant Park Lawn",
+      "location": "New York City, NY",
+      "category": "park",
+      "provider": "Bryant Park Corporation (their own YouTube channel)",
+      "timezone": "America/New_York",
+      "video_id": "QIIVxUJzJQw",
+      "kind": "youtube",
+      "reject_reason": "Dead stream, found by the TVs themselves and confirmed against YouTube on 2026-11-16. The page dropped it on a player error code; the watch page then said: ended - 2026-10-28. A broadcast that has ended never resumes under the same id, so this id is finished, but the camera itself probably is not: most of these are operators who restarted on a new id.",
+      "rejected_at": "2026-11-16",
+      "how_to_repin": "Re-pin candidate, not a judgement on the camera: Anthony's list already wanted this view. Find the operator's channel (provider above names it), read https://www.youtube.com/@<handle>/live or /channel/<id>/live for whatever it is broadcasting now, confirm from the title that it is this camera and not a sibling, then re-add with this record's own name, location and pose.",
+      "pose": {
+        "lat": 40.7536,
+        "lng": -73.9832,
+        "alt_m": null,
+        "heading": null,
+        "pitch": null,
+        "fov": null,
+        "aligned": false,
+        "confidence": "low",
+        "basis": "approximate site coordinates; exact camera mount unverified",
+        "position_kind": "approximate-site",
+        "orientation_status": "unknown"
+      },
+      "tags": [
+        "park",
+        "city",
+        "people"
+      ]
+    },
+    {
       "name": "EcoCamp Patagonia domes below the Paine massif",
       "location": "EcoCamp Patagonia, Torres del Paine National Park, Magallanes, Chile",
       "category": "mountain",
@@ -88017,8 +89735,7 @@
         "quality-3",
         "score-3",
         "quiet"
-      ],
-      "last_attempt": "Attempted 2026-11-30, not found, and NOT a seasonal closure - 30 November sits inside EcoCamp's open season (roughly September to April), so being dark now is unexplained by the season. The handle @EcoCampPatagonia is a 404 and 'ecocamp patagonia' returned zero live results of any kind, so the channel has either stopped streaming or lives under a handle nobody has found. The cheap next step is one scrape of their own website, not a season window."
+      ]
     },
     {
       "name": "Main Beach, East Hampton",
@@ -88615,8 +90332,7 @@
         "crowd",
         "busy",
         "always-on"
-      ],
-      "last_attempt": "Attempted 2026-11-30, not found. @UADE exists but is not broadcasting: its /live returned the channel profile rather than a watch page, which is the signature of a dark channel (a useful negative signal in its own right). Plain Spanish queries drown in Argentine news channels; a site:uade.edu.ar lookup is the next step."
+      ]
     },
     {
       "name": "Rua Coberta covered street, Gramado",
@@ -88668,8 +90384,7 @@
         "score-3",
         "busy",
         "night lights"
-      ],
-      "last_attempt": "Attempted 2026-11-30, not found. The operator is alive but not on this view: @camerasdaserra/live served CENTRO - DOIS IRMÃOS/RS, and their Gramado stream is IGREJA SÃO PEDRO (TSvnN0xUJW4). Rua Coberta is either down or titled in a way no query matched. Their own site camerasdaserra.com.br lists every camera and is the cheap next step."
+      ]
     },
     {
       "name": "Itajaí Port",
@@ -88800,8 +90515,7 @@
         "quality-3",
         "score-3",
         "são paulo"
-      ],
-      "last_attempt": "Attempted 2026-11-30, not found at this view. The operator is alive but has moved its cameras: @traincambr is now on Cubatão/SP (2dJnX3-ZUC0, live) and @traincambr02 on Taquaritinga/SP (x0aMLp9r0U4, live). TRAIN CAM has fragmented into at least seven handles, each apparently running one rotating location, so Barra Funda may sit on an unchecked one: @TrainCamcanal2, @trainslivebrasil, @trainslivebrasil-2, @RailCamBrasil-24horas, @railcambrasil-ferrovia24hr24, @Livetrainbrazil."
+      ]
     },
     {
       "name": "Aparecida National Shrine pedestrian bridge",
@@ -89235,8 +90949,7 @@
         "score-4",
         "busy",
         "night lights"
-      ],
-      "last_attempt": "Attempted 2026-11-30, not found, and this operator may have stopped streaming rather than restarted. @RandomlyEntertained resolves to a channel reported as having no content. DO NOT PIN either decoy the searches threw up: K2gBg7jjhIc is Cam Nomad's rotating UK seaside compilation and zMCea32gpmg is EarthCam's Abbey Road crossing."
+      ]
     },
     {
       "name": "Hen barn full of chickens, Zapf farm",
@@ -89534,8 +91247,7 @@
         "snow peaks",
         "quiet",
         "always-on"
-      ],
-      "last_attempt": "Attempted 2026-11-30, not found. No GEONET channel surfaced at all under Latin-script queries. A Cyrillic-titled stream is plausible and untried: search Алматы and Заилийский Алатау before declaring the camera dead."
+      ]
     },
     {
       "name": "Dongdaemun Design Plaza",

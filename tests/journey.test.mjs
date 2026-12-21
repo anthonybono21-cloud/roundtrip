@@ -128,3 +128,79 @@ test('a polar pan can be interrupted, retreated and resumed without orientation 
   assert.deepEqual(nextFlight.sample(0),end);
   assert.ok(previous.quaternion.angleTo(camera(nextFlight.sample(1e-6)).quaternion)<1e-6);
 });
+
+const site = {lat:20.9476,lng:-156.6901};
+const maui = {pose:{...site,confidence:'low'},sunset_view:{heading:241}};
+function route(camera=maui, start=from) {
+  return createJourney({from:start,to:{...camera.pose,alt:10000},camera,restR:start.r});
+}
+const good={high:1700,near:125,sharp:true};
+
+test('terrain only changes the lower leg and never changes a late approach',()=>{
+  const guarded=route(), flight=route();
+  const lock=flight.descentStart+(1-flight.descentStart)*.48;
+  const gate=flight.descentStart+(1-flight.descentStart)*.50;
+  flight.qualify(good,lock);
+  assert.equal(flight.mode,'cinematic');
+  for(const t of [0,.05,lock,gate])assert.deepEqual(flight.sample(t),guarded.sample(t));
+  assert.ok(Math.abs((flight.sample(1).r-1)*R-705)<1e-5);
+  guarded.qualify(good,lock+.001);
+  assert.equal(guarded.mode,'classic');
+  assert.ok(Math.abs((guarded.sample(1).r-1)*R-10000)<1e-5);
+  const ocean=route();
+  ocean.qualify({near:0,high:0,sharp:true});
+  assert.equal(ocean.mode,'cinematic','a valid sea level field is not a failed height request');
+});
+
+test('unknown bearings, missing close tiles and unsuitable views take safe paths',()=>{
+  for(const [cam,data,mode] of [
+    [{pose:{...site,heading:40,confidence:'low'}},good,'scenic'],
+    [{pose:{...site,heading:40,confidence:'medium'}},good,'cinematic'],
+    [maui,{...good,sharp:false},'scenic'],[maui,{...good,near:NaN},'classic'],
+    [{...maui,tags:['indoor']},good,'classic'],[{...maui,tags:['underwater']},good,'classic'],
+    [{pose:{...site,view:'topdown',heading:30}},good,'classic']
+  ]){
+    const f=route(cam);f.qualify(data);
+    assert.equal(f.mode,mode);
+  }
+});
+
+test('smooth retreat carries the displayed frame, takes nearby hops across the dateline and levels full orbits',()=>{
+  const f=route();f.qualify(good);
+  const a=f.sample(1);
+  const short=createRetreat({from:a,smooth:true,toward:{lat:19.69,lng:-156.04}});
+  assert.deepEqual(short.sample(0),a);
+  assert.ok(short.regional && short.restR<1.05);
+  const top=short.sample(1);
+  const hop=route({pose:{lat:19.69,lng:-156.04}},top);
+  assert.deepEqual(hop.sample(0),top);
+  assert.ok(hop.sample(.5).r<short.restR);
+  const across=createRetreat({from:{...a,lng:179},smooth:true,toward:{lat:a.lat,lng:-179}});
+  assert.equal(across.regional,true);
+  for(const toward of [undefined,{lat:10,lng:90}]){
+    const climb=createRetreat({from:a,smooth:true,toward});
+    assert.equal(climb.regional,false);
+    const end=climb.sample(1);
+    assert.equal(end.r,2.7);
+    assert.ok(camera(end).quaternion.angleTo(camera({...end,up:{x:0,y:1,z:0}}).quaternion)<1e-6);
+  }
+});
+
+test('oblique arrivals and interrupted retreats have continuous rotation and monotone altitude',()=>{
+  for(const h of [0,90,180,241,359]){
+    const f=route({...maui,sunset_view:{heading:h}});
+    f.qualify({...good,high:8999,near:h===180?8999:5});
+    const classic=route();
+    for(const leg of [f,classic,...[.1,.7,.91,1].map(t=>createRetreat({from:f.sample(t),smooth:true}))]){
+      const descending=leg===f || leg===classic;
+      let prev=leg.sample(0), q=camera(prev).quaternion;
+      for(let i=1;i<=400;i++){
+        const p=leg.sample(i/400);finite(p);
+        assert.ok((p.r-prev.r)*(descending?1:-1)<=1e-12);
+        const next=camera(p).quaternion;
+        assert.ok(q.angleTo(next)<.06,'no last-frame tip or roll');
+        prev=p;q=next;
+      }
+    }
+  }
+});

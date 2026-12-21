@@ -224,7 +224,7 @@
   // Keep a quality tag together after punctuation normalization. A lone
   // digit is intentionally not matched inside tags by the abbreviation rules.
   const PHRASES = new Set(
-    [...Object.keys(PLACES), ...Object.keys(SYNONYMS),
+    [...Object.keys(PLACES), ...Object.keys(SYNONYMS), 'always on', 'has sound',
      ...[0, 1, 2, 3, 4, 5].map(n => 'quality ' + n),
      ...[0, 1, 2, 3, 4, 5].map(n => 'score ' + n)].filter(k => k.includes(' ')));
   const PHRASE_MAX = [...PHRASES].reduce((m, k) => Math.max(m, k.split(' ').length), 0);
@@ -437,6 +437,54 @@
   #rt-search .hint{padding:8px 14px 10px;font-size:11px;color:var(--dim,#8fa3bd);opacity:.65;
     border-top:1px solid rgba(255,255,255,.05)}
 
+  /* Opt-in wall display. The IME resizes the visual viewport, not 100vh.
+     Keep the controls still and let just the choices scroll. */
+  #rt-search.touch{width:min(1080px,calc(100vw - 32px));outline:none}
+  #rt-search.touch.on{transform:translate(-50%,0)}
+  #rt-search.touch .box{display:flex;flex-direction:column;max-height:var(--room,90vh);
+    background:rgba(9,15,25,.94);border-radius:20px}
+  #rt-search.touch .top{flex:none;gap:14px;padding:12px 18px}
+  #rt-search.touch .top svg{width:22px;height:22px}
+  #rt-search.touch input{min-width:0;font:500 18px/1.35 system-ui,sans-serif;
+    padding:10px 14px;border:1px solid var(--edge);border-radius:10px;background:#ffffff0d}
+  #rt-search.touch input:focus{border-color:#ffd479}
+  #rt-search.touch input::placeholder{color:#bac9db;opacity:1}
+  #rt-search.touch .count{font-size:12px}
+  #rt-search.touch button{font:500 15px/1.25 system-ui,sans-serif;cursor:pointer}
+  #rt-search.touch .top button{min-height:44px;min-width:44px;border:1px solid var(--edge);
+    background:#ffffff0d;border-radius:12px;padding:0 14px;color:var(--ink)}
+  #rt-search.touch .top .play{color:#101824;background:#ffd479}
+  #rt-search.touch .top .dismiss{font-size:26px;padding:0}
+  #rt-search.touch:not(.typing) .hide-keys,#rt-search.touch input:placeholder-shown + .clear,
+  #rt-search.touch .hint{display:none}
+  #rt-search.touch .browse,#rt-search.touch .list{min-height:0;max-height:none;
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#778aa2 transparent}
+  #rt-search.touch .browse{padding:18px 24px 24px}
+  #rt-search.touch .browse h4{font:600 13px/1.4 system-ui,sans-serif;color:#ffd479;
+    margin:20px 0 10px;opacity:1}
+  #rt-search.touch .browse h4:first-child{margin-top:0}
+  #rt-search.touch .browse .g{gap:8px}
+  #rt-search.touch .browse .chip{min-height:44px;padding:6px 17px;color:var(--ink)}
+  #rt-search.touch .list:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rt-search.touch .none{grid-column:1/-1;font-size:16px}
+  #rt-search.touch .row{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;gap:7px;padding:10px 18px;border-color:var(--edge)}
+  #rt-search.touch .row:nth-child(odd){border-right:1px solid var(--edge)}
+  #rt-search.touch .row .n{font-size:16px;font-weight:500}
+  #rt-search.touch .row .w{font-size:13px;color:#aabdd2}
+  #rt-search.touch .tags{grid-column:1/-1;max-width:100%;justify-content:start;flex-wrap:nowrap}
+  #rt-search.touch .tags .chip{font-size:13px;min-height:32px;overflow:hidden;text-overflow:ellipsis}
+  #rt-search.touch.typing .tags{display:none}
+  #rt-search.touch.typing .top{padding-block:7px}
+  #rt-search.touch.typing .row{padding-block:5px}
+  #rt-search.touch button:active,#rt-search.touch .row:active{background:#ffd47933}
+  @media (max-width:900px){
+    #rt-search.touch .list:not(:empty){grid-template-columns:minmax(0,1fr)}
+    #rt-search.touch .top{gap:6px;padding-inline:8px;flex-wrap:wrap}
+    #rt-search.touch .top svg,#rt-search.touch .count{display:none}
+    #rt-search.touch input{flex:1 1 140px}
+  }
+
   /* The magnifier, sitting under the speaker and behaving like it. The host
      page has a .hud-btn class that says the same thing, but this file stays
      self-contained, so the rules are repeated rather than inherited. */
@@ -485,6 +533,46 @@
     return n;
   }
 
+  // Some wall displays identify as desktop Chrome. ?touchSearch=1 enables
+  // this on one browser, ?touchSearch=0 restores the keyboard-first panel.
+  function touchPreference() {
+    const key = 'roundtrip.touchSearch';
+    let q;
+    try {
+      q = new URLSearchParams(location.search).get('touchSearch');
+      if (q === '1' || q === '0') localStorage.setItem(key, q);
+      else q = localStorage.getItem(key);
+    } catch {}
+    return q === '1';
+  }
+  const touch = touchPreference() || new URLSearchParams(location.search).get('tours')==='1';
+
+  function fitPanel() {
+    if (!open) return;
+    const view = global.visualViewport;
+    const height = view ? view.height : global.innerHeight;
+    const typing = height < global.innerHeight - 80;
+    // Retain the first visible camera when the tag buttons return.
+    const anchor = rows.length && typing !== root.classList.contains('typing')
+      ? rows.find(row => row.offsetTop + row.offsetHeight > listEl.offsetTop + listEl.scrollTop)
+      : null;
+    root.classList.toggle('typing', typing);
+    const gap = typing ? 8 : 24;
+    root.style.top = ((view ? view.offsetTop : 0) + gap) + 'px';
+    // Fullscreen Android Chrome can report the area under the keyboard's
+    // accessory strip as visible. Allow for that strip while typing.
+    const strip = typing ? Math.min(64, height * 0.16) : 0;
+    root.style.setProperty('--room', Math.floor(height - gap * 2 - strip) + 'px');
+    if (anchor) listEl.scrollTop = anchor.offsetTop - listEl.offsetTop;
+  }
+
+  function pickTag(tag) {
+    input.value = tag;
+    render();
+    if (touch) input.blur();
+    else input.focus();
+  }
+
   function mount() {
     const style = el('style'); style.textContent = CSS;
     document.head.appendChild(style);
@@ -530,6 +618,30 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
       });
     }
+    if (touch) {
+      root.classList.add('touch');
+      root.tabIndex = -1;
+      input.placeholder = 'Tap to type a place or scene';
+      input.insertAdjacentHTML('afterend', '<button type="button" class="clear">Clear</button>');
+      playEl.insertAdjacentHTML('afterend',
+        '<button type="button" class="hide-keys">Hide keyboard</button>'
+        + '<button type="button" class="dismiss" aria-label="Close search">×</button>');
+      const clear = root.querySelector('.clear');
+      clear.addEventListener('mousedown', e => e.preventDefault());
+      clear.addEventListener('click', () => {
+        input.value = '';
+        render();
+        browseEl.scrollTop = 0;
+      });
+      root.querySelector('.hide-keys').addEventListener('click', () => input.blur());
+      root.querySelector('.dismiss').addEventListener('click', close);
+      root.addEventListener('keydown', e => {
+        if (e.key === 'Escape') close();
+      });
+      global.visualViewport?.addEventListener('resize', fitPanel);
+      global.visualViewport?.addEventListener('scroll', fitPanel);
+      global.addEventListener('resize', fitPanel);
+    }
     input.addEventListener('input', render);
     input.addEventListener('keydown', onKey);
     playEl.addEventListener('click', playThese);
@@ -547,7 +659,7 @@
       for (const t of tags) {
         const c = el('button', 'chip', t);
         c.type = 'button';
-        c.addEventListener('click', () => { input.value = t; render(); input.focus(); });
+        c.addEventListener('click', () => pickTag(t));
         g.appendChild(c);
       }
       browseEl.appendChild(g);
@@ -600,7 +712,7 @@
         c.type = 'button';
         c.addEventListener('click', ev => {
           ev.stopPropagation();
-          input.value = tag; render(); input.focus();
+          pickTag(tag);
         });
         tags.appendChild(c);
       }
@@ -652,14 +764,20 @@
     e.stopPropagation();          // the app's shortcuts are not typing keys
   }
 
-  function show(prefill) {
+  function show(prefill, typing=false) {
     if (!root) return;
     open = true;
     root.classList.add('on');
     if (prefill != null) input.value = prefill;
     render();
-    input.focus();
-    input.select();
+    if (touch) {
+      browseEl.scrollTop = 0;
+      fitPanel();
+      (typing ? input : root).focus({ preventScroll: true });
+    } else {
+      input.focus();
+      input.select();
+    }
   }
   function close() {
     if (!root) return;
@@ -685,7 +803,7 @@
       if (!root) mount();
       return this;
     },
-    open: show, close, toggle,
+    open: show, close, toggle, touch,
     isOpen: () => open,
     showSet,
     search,                     // RoundtripSearch.search('beach') in the console

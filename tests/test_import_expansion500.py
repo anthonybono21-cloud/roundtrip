@@ -62,6 +62,23 @@ class AdmissionTests(unittest.TestCase):
         self.assertIn("score-4", new["tags"])
         self.assertIn("example country", new["tags"])
 
+    def test_sunset_geometry_survives_import_without_changing_camera_alignment(self):
+        for view in ({"heading": 256, "fov": 64, "early_minutes": 23},
+                     {"heading": 240, "fov": 45}, False):
+            with self.subTest(view=view):
+                result, _ = self.build(dict(candidate(), sunset_view=view))
+                cam = result["cameras"][0]
+                self.assertEqual(cam["sunset_view"], view)
+                self.assertIsNone(cam["pose"]["heading"])
+
+    def test_bad_sunset_geometry_goes_to_reserve(self):
+        for view in (True, {}, {"heading": 360, "fov": 40}, {"heading": 250, "fov": 0},
+                     {"heading": 245, "fov": 50, "early_minutes": 121},
+                     {"heading": 245, "fov": 50, "unexpected": "value"}):
+            with self.subTest(view=view):
+                _, report = self.build(dict(candidate(), sunset_view=view))
+                self.assertIn("Invalid sunset viewing geometry", report["reserve"][0]["reasons"])
+
     def test_researched_tags_and_publisher_credit_survive_import_and_retag(self):
         c = candidate()
         c['attribution_url'] = 'https://operator.example/'

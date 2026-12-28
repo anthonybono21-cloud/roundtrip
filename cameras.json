@@ -90230,7 +90230,8 @@
         "score-3",
         "busy",
         "night lights"
-      ]
+      ],
+      "last_attempt": "2026-12-28: settled which view is the right one, then found it dead. OpenStreetMap puts the Reloj Monumental (way 207202263) 99 m north and 47 m east of Hotel Emily (node 9545820585), so the canal 8 stream looking north from the hotel is the one that has the clock in front of it, at a bearing near 25 degrees; the canal 11 south view faces away. That candidate, h0zfjWnZtho, returned the bare title \"YouTube\" on its embed page, which means the stream is gone. Re-pin by finding a Pachuca title on the Webcams de Mexico canal 8 channel, then ship it at the Hotel Emily position with that heading."
     },
     {
       "name": "Presidente InterContinental beach cove",
@@ -90849,7 +90850,8 @@
         "score-3",
         "busy",
         "night lights"
-      ]
+      ],
+      "last_attempt": "2026-12-28: candidate 50LeIo-EyJo returned the bare title \"YouTube\" on its embed page, so the stream is gone and the question of whether \"Audio Ambiental\" meant a sound-only feed never had to be answered. If a Huaraz stream reappears on the same operator, read the title first: a sound-only feed is a reject."
     },
     {
       "name": "Blacktip Reef, National Aquarium",

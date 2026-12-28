@@ -314,13 +314,21 @@ check('every piece of it stays inside the listing limit',
       parts.every(r => JSON.stringify(r).length < NTFY_INLINE));
 check('the pieces share one timestamp, so a reader can group them',
       new Set(parts.map(r => r.at)).size === 1);
+/* Both checks below used to read `parts[0]` straight off. Run against a page that
+   never publishes a complete ledger - main's own index.html, which has no chunking
+   yet - `parts` comes back empty and the read threw a TypeError, which killed the run
+   before `browser.close()` and before the summary line, leaving a Chromium behind and
+   printing a stack trace where four plain FAILs belonged. A check that crashes instead
+   of failing tells you nothing about the page. */
 check('and they union back to the whole ledger',
-      new Set(parts.flatMap(r => r.cams.map(c => c.k))).size === parts[0].total
+      parts.length > 0
+      && new Set(parts.flatMap(r => r.cams.map(c => c.k))).size === parts[0].total
       && parts[0].total >= big
       && parts.map(r => r.part).sort((a, b) => a - b)
            .join() === parts.map((_, i) => i + 1).join());
 check('a record carries the key, the name and the code and no more',
-      parts[0].cams.every(c => c.k && c.n && c.c
+      parts.length > 0
+      && parts[0].cams.every(c => c.k && c.n && c.c
                                && Object.keys(c).sort().join() === 'c,k,n,t'));
 
 await browser.close();
